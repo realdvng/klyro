@@ -29,11 +29,13 @@ describe('Database migrations on empty Postgres container', () => {
   it('runs cleanly on an empty database and is idempotent on repeat runs', async () => {
     const first = await runMigrations(pool);
     expect(first.applied).toContain('001_phase1_core_schema.sql');
+    expect(first.applied).toContain('002_phase2_live_sessions.sql');
     expect(first.skipped).toEqual([]);
 
     const second = await runMigrations(pool);
     expect(second.applied).toEqual([]);
     expect(second.skipped).toContain('001_phase1_core_schema.sql');
+    expect(second.skipped).toContain('002_phase2_live_sessions.sql');
 
     const tablesResult = await pool.query<{ table_name: string }>(
       `SELECT table_name
@@ -44,11 +46,14 @@ describe('Database migrations on empty Postgres container', () => {
     const tableNames = tablesResult.rows.map((r) => r.table_name);
     expect(tableNames).toEqual([
       'options',
+      'participants',
       'presentations',
       'questions',
       'revoked_tokens',
       'schema_migrations',
+      'sessions',
       'users',
+      'votes',
     ]);
   });
 

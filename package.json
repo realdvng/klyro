@@ -23,6 +23,7 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.16.3",
+    "ws": "^8.23.4",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -32,6 +33,7 @@
     "@types/node": "^22.13.10",
     "@types/pg": "^8.11.11",
     "@types/supertest": "^6.0.3",
+    "@types/ws": "^8.18.2",
     "@vitest/coverage-v8": "^3.0.8",
     "supertest": "^7.1.0",
     "tsx": "^4.19.3",

@@ -12,9 +12,17 @@ import { PresentationsService } from './modules/presentations/presentations.serv
 import { QuestionsRepository } from './modules/questions/questions.repository.js';
 import { createQuestionsRouters } from './modules/questions/questions.routes.js';
 import { QuestionsService } from './modules/questions/questions.service.js';
+import type { SessionRoomManager } from './modules/realtime/room-manager.js';
+import { SessionsRepository } from './modules/sessions/sessions.repository.js';
+import { createSessionsRouters } from './modules/sessions/sessions.routes.js';
+import { SessionsService } from './modules/sessions/sessions.service.js';
 import { errorHandler, notFoundHandler, requestIdMiddleware } from './shared/http.js';
 
-export function createApp(pool: Pool, config: AppConfig): Express {
+export function createApp(
+  pool: Pool,
+  config: AppConfig,
+  roomManager?: SessionRoomManager,
+): Express {
   const app = express();
 
   app.use(helmet());
@@ -50,12 +58,28 @@ export function createApp(pool: Pool, config: AppConfig): Express {
   const { presentationQuestionsRouter, questionsRouter, optionsRouter } =
     createQuestionsRouters(questionsService, requireAuth);
 
+  const sessionsRepo = new SessionsRepository();
+  const sessionsService = new SessionsService(
+    pool,
+    sessionsRepo,
+    presentationsRepo,
+    authService,
+    roomManager,
+  );
+  roomManager?.setVerifier(sessionsService);
+  const { presentationSessionsRouter, sessionsRouter } = createSessionsRouters(
+    sessionsService,
+    requireAuth,
+  );
+
   // Versioned REST API (/api/v1)
   app.use('/api/v1/auth', createAuthRouter(authService));
   app.use('/api/v1/presentations/:presentationId/questions', presentationQuestionsRouter);
+  app.use('/api/v1/presentations/:presentationId/sessions', presentationSessionsRouter);
   app.use('/api/v1/presentations', createPresentationsRouter(presentationsService, requireAuth));
   app.use('/api/v1/questions', questionsRouter);
   app.use('/api/v1/options', optionsRouter);
+  app.use('/api/v1/sessions', sessionsRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -3,9 +3,16 @@ export type ErrorCode =
   | 'BAD_REQUEST'
   | 'UNAUTHORIZED'
   | 'INVALID_CREDENTIALS'
+  | 'INVALID_PARTICIPANT_TOKEN'
   | 'TOKEN_REVOKED'
   | 'FORBIDDEN'
   | 'NOT_FOUND'
+  | 'SESSION_NOT_FOUND'
+  | 'SESSION_ENDED'
+  | 'SESSION_NOT_ACTIVE'
+  | 'VOTING_LOCKED'
+  | 'QUESTION_NOT_ACTIVE'
+  | 'INVALID_OPTION'
   | 'EMAIL_ALREADY_EXISTS'
   | 'CONFLICT'
   | 'UNPROCESSABLE_ENTITY'
@@ -64,6 +71,12 @@ export class NotFoundError extends AppError {
 export class ConflictError extends AppError {
   constructor(message: string, code: ErrorCode = 'CONFLICT', details?: Record<string, unknown>) {
     super(409, code, message, details);
+  }
+}
+
+export class GoneError extends AppError {
+  constructor(message: string, code: ErrorCode = 'SESSION_ENDED', details?: Record<string, unknown>) {
+    super(410, code, message, details);
   }
 }
 

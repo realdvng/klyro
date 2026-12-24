@@ -1,8 +1,10 @@
 import 'dotenv/config';
+import { createServer } from 'node:http';
 import { createApp } from './app.js';
 import { loadConfig } from './config/env.js';
 import { runMigrations } from './db/migrator.js';
 import { createPool } from './db/pool.js';
+import { SessionRoomManager } from './modules/realtime/room-manager.js';
 
 async function start(): Promise<void> {
   const config = loadConfig();
@@ -14,13 +16,18 @@ async function start(): Promise<void> {
     console.log(`Applied migrations: ${migrationResult.applied.join(', ')}`);
   }
 
-  const app = createApp(pool, config);
-  const server = app.listen(config.PORT, () => {
-    console.log(`Klyro Core API listening on port ${config.PORT} (${config.NODE_ENV})`);
+  const roomManager = new SessionRoomManager();
+  const app = createApp(pool, config, roomManager);
+  const server = createServer(app);
+  roomManager.attachToServer(server);
+
+  server.listen(config.PORT, () => {
+    console.log(`Klyro API + WebSocket server listening on port ${config.PORT} (${config.NODE_ENV})`);
   });
 
   const shutdown = async (signal: string): Promise<void> => {
     console.log(`Received ${signal}, shutting down gracefully...`);
+    await roomManager.closeAll();
     server.close(async () => {
       await pool.end();
       process.exit(0);
