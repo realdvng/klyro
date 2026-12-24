@@ -114,6 +114,21 @@ export class SessionsController {
     );
     res.status(200).json(payload);
   };
+
+  qrSvg = async (req: Request, res: Response): Promise<void> => {
+    const rawHost = req.get('host') ?? 'localhost:4100';
+    const safeHost = /^[a-zA-Z0-9.:-]+$/.test(rawHost) ? rawHost : 'localhost:4100';
+    const proto = req.get('x-forwarded-proto')?.split(',')[0]?.trim() === 'https'
+      ? 'https'
+      : req.protocol;
+    const svg = await this.service.getSessionQrSvg(
+      getRouteParam(req, 'sessionId'),
+      `${proto}://${safeHost}`,
+    );
+    res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(200).send(svg);
+  };
 }
 
 export function createSessionsRouters(
@@ -135,8 +150,13 @@ export function createSessionsRouters(
 
   const sessionsRouter = Router();
 
-  // Accountless participant endpoints
+  // Accountless participant & QR endpoints
   sessionsRouter.post('/join', validateRequest({ body: joinSessionSchema }), controller.join);
+  sessionsRouter.get(
+    '/:sessionId/qr.svg',
+    validateRequest({ params: sessionIdParamSchema }),
+    controller.qrSvg,
+  );
   sessionsRouter.get(
     '/:sessionId/state',
     validateRequest({ params: sessionIdParamSchema }),

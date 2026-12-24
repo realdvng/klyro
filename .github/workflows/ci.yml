@@ -35,3 +35,9 @@ jobs:
 
       - name: Run Postgres integration tests (Testcontainers)
         run: npm run test:integration
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        run: npm run test:e2e

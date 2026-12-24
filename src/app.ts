@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
 import type { Pool } from 'pg';
@@ -24,10 +26,12 @@ export function createApp(
   roomManager?: SessionRoomManager,
 ): Express {
   const app = express();
+  const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
   app.use(helmet());
   app.use(express.json({ limit: '256kb' }));
   app.use(requestIdMiddleware);
+  app.use(express.static(publicDir));
 
   // Healthcheck for Docker Compose, load balancers, and smoke verification
   app.get('/health', async (req, res) => {
@@ -80,6 +84,14 @@ export function createApp(
   app.use('/api/v1/questions', questionsRouter);
   app.use('/api/v1/options', optionsRouter);
   app.use('/api/v1/sessions', sessionsRouter);
+
+  // Clean UI routes served by the single server instance
+  app.get(['/', '/join', '/join/:code'], (_req, res) => {
+    res.sendFile(path.join(publicDir, 'index.html'));
+  });
+  app.get('/presenter', (_req, res) => {
+    res.sendFile(path.join(publicDir, 'presenter.html'));
+  });
 
   app.use(notFoundHandler);
   app.use(errorHandler);

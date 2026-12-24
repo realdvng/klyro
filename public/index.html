@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klyro — Join Live Poll</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container container-narrow">
+    <header class="header">
+      <div class="brand-wrap">
+        <div class="brand">
+          <span class="brand-sticker">Klyro</span>
+        </div>
+        <span id="conn-badge" class="badge badge-waiting hidden">Connecting</span>
+      </div>
+      <a href="/presenter" class="nav-pill">Presenter</a>
+    </header>
+
+    <section id="join-card" class="card stack">
+      <div class="stack" style="gap: 6px;">
+        <span class="badge badge-active" style="align-self: flex-start;">No Account Needed</span>
+        <h1>Join a Live Poll</h1>
+        <p class="muted">Type the 6-character code from the presenter's screen.</p>
+      </div>
+
+      <hr class="ticket-divider" />
+
+      <form id="join-form" class="stack">
+        <div>
+          <label for="join-code-input">Session Code</label>
+          <input
+            id="join-code-input"
+            class="code-input"
+            type="text"
+            maxlength="8"
+            placeholder="K7M9P2"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          />
+        </div>
+        <p id="join-error" class="error-text hidden" role="alert"></p>
+        <button id="join-submit-btn" type="submit" class="btn">Enter Room &rarr;</button>
+      </form>
+    </section>
+
+    <section id="session-card" class="card stack hidden">
+      <div class="row" style="justify-content: space-between;">
+        <span id="session-status-badge" class="badge badge-waiting">Waiting</span>
+        <div class="row" style="gap: 8px;">
+          <span id="session-code-pill" class="badge hidden"></span>
+          <button id="leave-btn" type="button" class="btn btn-secondary btn-sm">Leave</button>
+        </div>
+      </div>
+
+      <div id="waiting-view" class="card card-yellow stack hidden" style="margin-bottom: 0;">
+        <h2>You're in the room!</h2>
+        <p>Keep this tab open. The first question will appear automatically as soon as the presenter starts.</p>
+      </div>
+
+      <div id="question-view" class="stack hidden">
+        <h2 id="question-prompt"></h2>
+        <div id="vote-status-msg" class="status-banner" aria-live="polite"></div>
+        <div id="options-list" class="stack"></div>
+      </div>
+
+      <div id="ended-view" class="card card-sky stack hidden" style="margin-bottom: 0;">
+        <h2>Session Ended</h2>
+        <p>Thanks for voting! Ready whenever you want to join another session.</p>
+      </div>
+
+      <div id="participant-results" class="stack hidden" style="gap: 10px;">
+        <hr class="ticket-divider" />
+        <div class="row" style="justify-content: space-between;">
+          <strong>Live Results</strong>
+          <span id="participant-total-votes" class="badge badge-waiting">0 votes</span>
+        </div>
+        <div id="participant-chart" class="chart-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/participant.js" defer></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import type { Pool } from 'pg';
+import QRCode from 'qrcode';
 import { withTransaction } from '../../db/pool.js';
 import {
   ForbiddenError,
@@ -515,21 +516,22 @@ export class SessionsService implements SocketAuthVerifier {
         optionId: input.option_id,
       });
 
-      const resultsVersion = await this.repo.nextResultsVersion(client);
-      const resultsRows = await this.repo.getQuestionResults(client, sessionId, questionId);
-
       return {
         vote,
-        resultsVersion,
-        resultsRows,
         resultsVisible: session.results_visible,
       };
     });
 
-    const snapshot = formatResultsSnapshot(questionId, committed.resultsRows);
+    // Query authoritative counts & version AFTER commit so concurrent votes are never missed
+    const [resultsVersion, resultsRows] = await Promise.all([
+      this.repo.nextResultsVersion(this.pool),
+      this.repo.getQuestionResults(this.pool, sessionId, questionId),
+    ]);
+
+    const snapshot = formatResultsSnapshot(questionId, resultsRows);
     this.broadcaster?.broadcastResultsUpdated(
       sessionId,
-      committed.resultsVersion,
+      resultsVersion,
       snapshot,
       committed.resultsVisible,
     );
@@ -587,6 +589,26 @@ export class SessionsService implements SocketAuthVerifier {
       );
     }
     return participant;
+  }
+
+  async getSessionQrSvg(sessionId: string, origin: string): Promise<string> {
+    const session = await this.repo.findSessionById(this.pool, sessionId);
+    if (!session) {
+      throw new NotFoundError('Session not found.');
+    }
+    if (session.status === 'ended') {
+      throw new GoneError('This session has already ended.', 'SESSION_ENDED');
+    }
+    const joinUrl = `${origin}/join/${session.join_code}`;
+    return QRCode.toString(joinUrl, {
+      type: 'svg',
+      margin: 1,
+      width: 220,
+      color: {
+        dark: '#111111',
+        light: '#ffffff',
+      },
+    });
   }
 
   async verifySocketConnection(
