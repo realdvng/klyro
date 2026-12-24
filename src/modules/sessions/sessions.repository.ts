@@ -52,6 +52,31 @@ export interface VoteRow {
 }
 
 export class SessionsRepository {
+  async listSessionsByPresentation(
+    db: Queryable,
+    presentationId: string,
+  ): Promise<Array<SessionRow & { participant_count: number; vote_count: number }>> {
+    const result = await db.query<SessionRow & { participant_count: number; vote_count: number }>(
+      `SELECT
+         s.id, s.presentation_id, s.host_user_id, s.active_question_id,
+         s.join_code, s.status, s.voting_locked, s.results_visible,
+         s.version, s.started_at, s.ended_at, s.created_at,
+         COALESCE(pc.cnt, 0)::int AS participant_count,
+         COALESCE(vc.cnt, 0)::int AS vote_count
+       FROM sessions s
+       LEFT JOIN LATERAL (
+         SELECT COUNT(*)::int AS cnt FROM participants p WHERE p.session_id = s.id
+       ) pc ON true
+       LEFT JOIN LATERAL (
+         SELECT COUNT(*)::int AS cnt FROM votes v WHERE v.session_id = s.id
+       ) vc ON true
+       WHERE s.presentation_id = $1
+       ORDER BY s.created_at DESC`,
+      [presentationId],
+    );
+    return result.rows;
+  }
+
   async findSessionById(db: Queryable, sessionId: string, forUpdate = false): Promise<SessionRow | null> {
     const lock = forUpdate ? 'FOR UPDATE' : '';
     const result = await db.query<SessionRow>(

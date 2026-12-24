@@ -11,6 +11,8 @@ export interface PresentationRow {
 
 export interface PresentationSummary extends PresentationRow {
   question_count: number;
+  first_question_prompt: string | null;
+  first_question_option_count: number;
 }
 
 export interface OptionDetail {
@@ -94,11 +96,22 @@ export class PresentationsRepository {
            p.description,
            p.created_at,
            p.updated_at,
-           COUNT(q.id)::int AS question_count
+           COUNT(q.id)::int AS question_count,
+           fq.prompt AS first_question_prompt,
+           COALESCE(fq.option_count, 0)::int AS first_question_option_count
          FROM presentations p
          LEFT JOIN questions q ON q.presentation_id = p.id
+         LEFT JOIN LATERAL (
+           SELECT q1.prompt, COUNT(o1.id)::int AS option_count
+           FROM questions q1
+           LEFT JOIN options o1 ON o1.question_id = q1.id
+           WHERE q1.presentation_id = p.id
+           GROUP BY q1.id, q1.prompt, q1.position
+           ORDER BY q1.position ASC
+           LIMIT 1
+         ) fq ON true
          WHERE p.owner_id = $1
-         GROUP BY p.id
+         GROUP BY p.id, fq.prompt, fq.option_count
          ORDER BY p.updated_at DESC
          LIMIT $2 OFFSET $3`,
         [ownerId, limit, offset],

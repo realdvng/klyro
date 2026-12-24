@@ -29,6 +29,14 @@ function extractParticipantToken(req: Request): string {
 export class SessionsController {
   constructor(private readonly service: SessionsService) {}
 
+  listForPresentation = async (req: Request, res: Response): Promise<void> => {
+    const sessions = await this.service.listSessionsForPresentation(
+      req.authUser!.id,
+      getRouteParam(req, 'presentationId'),
+    );
+    res.status(200).json({ sessions });
+  };
+
   launch = async (req: Request, res: Response): Promise<void> => {
     const session = await this.service.launchSession(
       req.authUser!.id,
@@ -142,6 +150,11 @@ export function createSessionsRouters(
 
   const presentationSessionsRouter = Router({ mergeParams: true });
   presentationSessionsRouter.use(requireAuth);
+  presentationSessionsRouter.get(
+    '/',
+    validateRequest({ params: presentationIdParamSchema }),
+    controller.listForPresentation,
+  );
   presentationSessionsRouter.post(
     '/',
     validateRequest({ params: presentationIdParamSchema, body: launchSessionSchema }),

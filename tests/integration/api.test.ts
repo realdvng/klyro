@@ -217,12 +217,14 @@ describe('Klyro Phase 1 Core API (Postgres Testcontainer + Supertest)', () => {
       .set('Authorization', `Bearer ${token}`);
     expect(delOpt1.status).toBe(422);
 
-    // List presentations shows question_count = 2
+    // List presentations shows question_count = 2 and first question preview metadata
     const listRes = await request(app)
       .get('/api/v1/presentations')
       .set('Authorization', `Bearer ${token}`);
     expect(listRes.status).toBe(200);
     expect(listRes.body.presentations[0].question_count).toBe(2);
+    expect(listRes.body.presentations[0].first_question_prompt).toBe('Pick a consensus protocol');
+    expect(listRes.body.presentations[0].first_question_option_count).toBe(2);
 
     // Get presentation detail returns ordered questions and options
     const detailRes = await request(app)

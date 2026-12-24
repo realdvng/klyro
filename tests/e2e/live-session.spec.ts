@@ -140,6 +140,14 @@ test('full live session flow: presenter creates deck, participant joins by code,
     // 9. Presenter ends session -> Participant sees Session Ended
     await presenterPage.click('#ctrl-end-btn');
     await expect(participantPage.locator('#ended-view')).toBeVisible();
+
+    // 10. Presenter returns to Studio and inspects Results tab
+    await presenterPage.click('#back-to-decks-btn');
+    await presenterPage.click('#tab-results-btn');
+    await expect(presenterPage.locator('#results-session-count')).toHaveText('1');
+    await presenterPage.locator('#past-sessions-list button', { hasText: 'View Results' }).click();
+    await expect(presenterPage.locator('#past-session-detail')).toBeVisible();
+    await expect(presenterPage.locator('#past-session-vchart')).toContainText('WebSockets');
   } finally {
     await presenterContext.close();
     await participantContext.close();

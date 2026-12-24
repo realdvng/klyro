@@ -263,6 +263,15 @@ describe('Phase 2 Live Sessions, State Rules, and Multi-Client WebSockets', () =
       .send({ option_id: q2.options[0]!.id });
     expect(voteAfterEnd.status).toBe(410);
     expect(voteAfterEnd.body.error.code).toBe('SESSION_ENDED');
+
+    // 6. List sessions for presentation returns participant & vote counts
+    const listSessions = await request(baseUrl)
+      .get(`/api/v1/presentations/${presentationId}/sessions`)
+      .set('Authorization', `Bearer ${token}`);
+    expect(listSessions.status).toBe(200);
+    expect(listSessions.body.sessions).toHaveLength(1);
+    expect(listSessions.body.sessions[0].participant_count).toBe(1);
+    expect(listSessions.body.sessions[0].vote_count).toBe(1);
   });
 
   it('supports multi-client WebSocket rooms, blocks participant presenter commands, and resyncs on reconnect', async () => {

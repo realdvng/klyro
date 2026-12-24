@@ -122,6 +122,17 @@ export class SessionsService implements SocketAuthVerifier {
     throw new Error('Failed to allocate a unique join code');
   }
 
+  async listSessionsForPresentation(userId: string, presentationId: string) {
+    const presentation = await this.presentationsRepo.findHeaderById(presentationId);
+    if (!presentation) {
+      throw new NotFoundError('Presentation not found.');
+    }
+    if (presentation.owner_id !== userId) {
+      throw new ForbiddenError('You do not have permission to view sessions for this presentation.');
+    }
+    return this.repo.listSessionsByPresentation(this.pool, presentationId);
+  }
+
   async getSessionDetailForPresenter(
     userId: string,
     sessionId: string,
