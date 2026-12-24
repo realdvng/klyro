@@ -6,11 +6,13 @@
   const userPill = document.getElementById('presenter-user-pill');
 
   const authTitle = document.getElementById('auth-title');
+  const authSubtitle = document.getElementById('auth-subtitle');
   const authForm = document.getElementById('auth-form');
   const displayNameGroup = document.getElementById('display-name-group');
   const authName = document.getElementById('auth-name');
   const authEmail = document.getElementById('auth-email');
   const authPassword = document.getElementById('auth-password');
+  const togglePwBtn = document.getElementById('toggle-pw-btn');
   const authError = document.getElementById('auth-error');
   const authSubmitBtn = document.getElementById('auth-submit-btn');
   const authToggleBtn = document.getElementById('auth-toggle-btn');
@@ -101,13 +103,27 @@
     }
   }
 
+  if (togglePwBtn) {
+    togglePwBtn.addEventListener('click', () => {
+      const showing = authPassword.type === 'text';
+      authPassword.type = showing ? 'password' : 'text';
+      togglePwBtn.textContent = showing ? 'Show' : 'Hide';
+    });
+  }
+
   authToggleBtn.addEventListener('click', () => {
     isRegisterMode = !isRegisterMode;
     authTitle.textContent = isRegisterMode ? 'Create Presenter Account' : 'Presenter Login';
-    authSubmitBtn.textContent = isRegisterMode ? 'Sign Up' : 'Log In';
+    if (authSubtitle) {
+      authSubtitle.textContent = isRegisterMode
+        ? 'Create your presenter studio account in seconds.'
+        : 'Sign in to access your decks and launch live rooms.';
+    }
+    authSubmitBtn.textContent = isRegisterMode ? 'Create Account →' : 'Log In →';
     authToggleBtn.textContent = isRegisterMode
       ? 'Already have an account? Log In'
       : 'Need an account? Sign Up';
+    authPassword.autocomplete = isRegisterMode ? 'new-password' : 'current-password';
     displayNameGroup.classList.toggle('hidden', !isRegisterMode);
     authName.required = isRegisterMode;
     authError.classList.add('hidden');

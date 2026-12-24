@@ -100,10 +100,12 @@ test('full live session flow: presenter creates deck, participant joins by code,
     await expect(presenterPage.locator('#live-qr-img')).toHaveAttribute('src', /\/qr\.svg$/);
     const joinCode = (await presenterPage.locator('#live-join-code').textContent())!.trim();
 
-    // 3. Participant joins by code on phone viewport (no account)
-    await participantPage.goto(`${baseUrl}/join`);
-    await participantPage.fill('#join-code-input', joinCode);
-    await participantPage.click('#join-submit-btn');
+    // 3. Participant lands on home page (/), enters code in hero join bar -> navigates to /join/:code
+    await participantPage.goto(`${baseUrl}/`);
+    await expect(participantPage.locator('.hero-title')).toContainText('Turn every room into a');
+    await participantPage.fill('#landing-code-input', joinCode);
+    await participantPage.click('#landing-join-form button[type="submit"]');
+    await expect(participantPage).toHaveURL(new RegExp(`/join/${joinCode}$`));
     await expect(participantPage.locator('#waiting-view')).toBeVisible();
     await expect(presenterPage.locator('#live-participant-count')).toHaveText('1 connected');
 

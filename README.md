@@ -20,7 +20,8 @@ Verify health & open UI:
 
 ```bash
 curl http://localhost:4100/health
-# Presenter Console: http://localhost:4100/presenter
+# Landing Page:      http://localhost:4100/
+# Presenter Studio:  http://localhost:4100/presenter
 # Participant Join:  http://localhost:4100/join
 ```
 

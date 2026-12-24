@@ -86,8 +86,11 @@ export function createApp(
   app.use('/api/v1/sessions', sessionsRouter);
 
   // Clean UI routes served by the single server instance
-  app.get(['/', '/join', '/join/:code'], (_req, res) => {
+  app.get('/', (_req, res) => {
     res.sendFile(path.join(publicDir, 'index.html'));
+  });
+  app.get(['/join', '/join/:code'], (_req, res) => {
+    res.sendFile(path.join(publicDir, 'join.html'));
   });
   app.get('/presenter', (_req, res) => {
     res.sendFile(path.join(publicDir, 'presenter.html'));

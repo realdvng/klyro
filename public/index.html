@@ -3,86 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Klyro — Join Live Poll</title>
+  <title>Klyro — Real-Time Audience Polling & Live Presentations</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <main class="container container-narrow">
-    <header class="header">
+  <main class="container">
+    <!-- Top Navigation -->
+    <header class="header animate-in">
       <div class="brand-wrap">
-        <div class="brand">
+        <a href="/" class="brand" style="text-decoration: none;">
           <span class="brand-sticker">Klyro</span>
-        </div>
-        <span id="conn-badge" class="badge badge-waiting hidden">Connecting</span>
+        </a>
       </div>
-      <a href="/presenter" class="nav-pill">Presenter</a>
+
+      <nav class="row" style="gap: 10px;">
+        <a href="#how-it-works" class="nav-pill">How It Works</a>
+        <a href="#features" class="nav-pill">Features</a>
+        <a href="/presenter" class="btn btn-sm" style="text-decoration: none;">Presenter Login &rarr;</a>
+      </nav>
     </header>
 
-    <section id="join-card" class="card stack">
-      <div class="stack" style="gap: 6px;">
-        <span class="badge badge-active" style="align-self: flex-start;">No Account Needed</span>
-        <h1>Join a Live Poll</h1>
-        <p class="muted">Type the 6-character code from the presenter's screen.</p>
-      </div>
+    <!-- Hero Section -->
+    <section class="hero-grid">
+      <div class="stack animate-in delay-1" style="gap: 22px;">
+        <span class="badge badge-active" style="align-self: flex-start;">
+          <span class="live-dot"></span>
+          Live Audience Polling
+        </span>
 
-      <hr class="ticket-divider" />
+        <h1 class="hero-title">
+          Turn every room into a
+          <span class="hero-highlight">live poll.</span>
+        </h1>
 
-      <form id="join-form" class="stack">
-        <div>
-          <label for="join-code-input">Session Code</label>
-          <input
-            id="join-code-input"
-            class="code-input"
-            type="text"
-            maxlength="8"
-            placeholder="K7M9P2"
-            autocomplete="off"
-            autocapitalize="characters"
-            spellcheck="false"
-            required
-          />
+        <p class="hero-sub">
+          Build question decks, share a 6-character code or QR pass, and watch votes update live on screen—with zero accounts needed for participants.
+        </p>
+
+        <!-- Quick Join Bar + Presenter Login -->
+        <div class="row" style="gap: 14px; align-items: stretch;">
+          <form id="landing-join-form" class="quick-join-bar" style="flex: 1; min-width: 280px;">
+            <input
+              id="landing-code-input"
+              class="quick-join-input"
+              type="text"
+              maxlength="8"
+              placeholder="ENTER CODE (K7M9P2)"
+              aria-label="Enter join code"
+              autocomplete="off"
+              autocapitalize="characters"
+            />
+            <button type="submit" class="btn btn-success" style="flex-shrink: 0;">Join &rarr;</button>
+          </form>
+          <a
+            href="/presenter"
+            class="btn"
+            style="text-decoration: none; align-self: center; min-height: 54px; padding: 12px 22px;"
+          >
+            Presenter Login &rarr;
+          </a>
         </div>
-        <p id="join-error" class="error-text hidden" role="alert"></p>
-        <button id="join-submit-btn" type="submit" class="btn">Enter Room &rarr;</button>
-      </form>
-    </section>
-
-    <section id="session-card" class="card stack hidden">
-      <div class="row" style="justify-content: space-between;">
-        <span id="session-status-badge" class="badge badge-waiting">Waiting</span>
-        <div class="row" style="gap: 8px;">
-          <span id="session-code-pill" class="badge hidden"></span>
-          <button id="leave-btn" type="button" class="btn btn-secondary btn-sm">Leave</button>
-        </div>
+        <p id="landing-join-error" class="error-text hidden" role="alert" style="max-width: 460px;"></p>
       </div>
 
-      <div id="waiting-view" class="card card-yellow stack hidden" style="margin-bottom: 0;">
-        <h2>You're in the room!</h2>
-        <p>Keep this tab open. The first question will appear automatically as soon as the presenter starts.</p>
-      </div>
-
-      <div id="question-view" class="stack hidden">
-        <h2 id="question-prompt"></h2>
-        <div id="vote-status-msg" class="status-banner" aria-live="polite"></div>
-        <div id="options-list" class="stack"></div>
-      </div>
-
-      <div id="ended-view" class="card card-sky stack hidden" style="margin-bottom: 0;">
-        <h2>Session Ended</h2>
-        <p>Thanks for voting! Ready whenever you want to join another session.</p>
-      </div>
-
-      <div id="participant-results" class="stack hidden" style="gap: 10px;">
-        <hr class="ticket-divider" />
+      <!-- Minimal Live Stage Preview -->
+      <aside class="card card-interactive stack animate-in delay-2" style="box-shadow: var(--shadow-lg); margin-bottom: 0; gap: 18px;">
         <div class="row" style="justify-content: space-between;">
-          <strong>Live Results</strong>
-          <span id="participant-total-votes" class="badge badge-waiting">0 votes</span>
+          <span class="badge badge-active">
+            <span class="live-dot"></span>
+            Live Preview
+          </span>
+          <span class="badge badge-waiting mono">CODE: K7M9P2</span>
         </div>
-        <div id="participant-chart" class="chart-list"></div>
+
+        <hr class="ticket-divider" />
+
+        <div class="stack" style="gap: 6px;">
+          <span class="muted mono" style="font-size: 0.78rem; font-weight: 800;">QUESTION 1 OF 3</span>
+          <h2>How do you keep an audience engaged?</h2>
+        </div>
+
+        <div class="chart-list">
+          <div class="chart-row">
+            <div class="chart-meta">
+              <span>A. Live instant polls</span>
+              <span class="chart-stats">64%</span>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill bar-animate" style="width: 64%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-meta">
+              <span>B. Real-time Q&amp;A</span>
+              <span class="chart-stats">24%</span>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill bar-animate" style="width: 24%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-meta">
+              <span>C. Static slides only</span>
+              <span class="chart-stats">12%</span>
+            </div>
+            <div class="chart-track">
+              <div class="chart-fill bar-animate" style="width: 12%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content: space-between; padding-top: 4px;">
+          <span class="muted mono" style="font-size: 0.82rem;">100 votes recorded</span>
+          <span class="muted mono" style="font-size: 0.82rem;">WebSocket Sync</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-block reveal">
+      <div class="section-header">
+        <div class="stack" style="gap: 6px;">
+          <span class="muted mono" style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">01 / Workflow</span>
+          <h2 style="font-size: 1.75rem;">From deck to live votes in 30 seconds</h2>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="card card-interactive stack" style="margin-bottom: 0; gap: 12px;">
+          <span class="step-num">01</span>
+          <h3>Build Your Deck</h3>
+          <p class="muted">Create a presentation in Presenter Studio and add multiple-choice questions with 2–10 options.</p>
+        </div>
+
+        <div class="card card-interactive card-yellow stack" style="margin-bottom: 0; gap: 12px;">
+          <span class="step-num" style="background: var(--surface);">02</span>
+          <h3>Project Code &amp; QR</h3>
+          <p>Launch a live session to generate an unambiguous 6-character code and vector QR pass.</p>
+        </div>
+
+        <div class="card card-interactive card-mint stack" style="margin-bottom: 0; gap: 12px;">
+          <span class="step-num" style="background: var(--surface);">03</span>
+          <h3>Vote &amp; Update Live</h3>
+          <p>Audience members join on any phone with zero sign-up. Results animate live on your screen.</p>
+        </div>
       </div>
     </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section-block reveal">
+      <div class="section-header">
+        <div class="stack" style="gap: 6px;">
+          <span class="muted mono" style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">02 / Built for Real Rooms</span>
+          <h2 style="font-size: 1.75rem;">Minimal interface, reliable under pressure</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="card card-interactive stack" style="margin-bottom: 0; gap: 10px;">
+          <h3>Zero-Friction Join</h3>
+          <p class="muted">No participant accounts or passwords—just a fast anonymous session pass.</p>
+        </div>
+
+        <div class="card card-interactive stack" style="margin-bottom: 0; gap: 10px;">
+          <h3>Presenter Controls</h3>
+          <p class="muted">Start from a lobby, step through slides, lock voting, or hide results to avoid bias.</p>
+        </div>
+
+        <div class="card card-interactive stack" style="margin-bottom: 0; gap: 10px;">
+          <h3>Resilient Reconnect</h3>
+          <p class="muted">Automatically recovers across Wi-Fi to mobile data switches without losing votes.</p>
+        </div>
+
+        <div class="card card-interactive stack" style="margin-bottom: 0; gap: 10px;">
+          <h3>One-Vote Integrity</h3>
+          <p class="muted">Enforced by PostgreSQL transactions so retries or taps never double-count.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poll Types -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <div class="stack" style="gap: 6px;">
+          <span class="muted mono" style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">03 / Poll Formats</span>
+          <h2 style="font-size: 1.75rem;">Start simple, grow with your talks</h2>
+        </div>
+      </div>
+
+      <div class="types-grid">
+        <div class="card card-interactive card-sky stack" style="margin-bottom: 0; padding: 20px; gap: 10px;">
+          <span class="badge badge-active" style="align-self: flex-start;">Live Now</span>
+          <h3>Multiple Choice</h3>
+          <p class="muted" style="color: var(--ink);">Instant live bar charts for 2–10 choices.</p>
+        </div>
+
+        <div class="card card-interactive stack" style="margin-bottom: 0; padding: 20px; gap: 10px;">
+          <span class="badge badge-waiting" style="align-self: flex-start;">Planned</span>
+          <h3>Word Cloud</h3>
+          <p class="muted">Live short phrases sized by frequency.</p>
+        </div>
+
+        <div class="card card-interactive stack" style="margin-bottom: 0; padding: 20px; gap: 10px;">
+          <span class="badge badge-waiting" style="align-self: flex-start;">Planned</span>
+          <h3>Rating Scales</h3>
+          <p class="muted">Quick 1–5 pulse checks and averages.</p>
+        </div>
+
+        <div class="card card-interactive stack" style="margin-bottom: 0; padding: 20px; gap: 10px;">
+          <span class="badge badge-waiting" style="align-self: flex-start;">Planned</span>
+          <h3>Live Q&amp;A</h3>
+          <p class="muted">Audience questions with live upvoting.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="card card-yellow row reveal" style="justify-content: space-between; margin-bottom: 0; padding: 30px;">
+      <div class="stack" style="gap: 6px;">
+        <h2>Ready to run your first live session?</h2>
+        <p>Open Presenter Studio to build a deck, or enter a code to join right away.</p>
+      </div>
+      <div class="row" style="gap: 12px;">
+        <a href="/presenter" class="btn" style="background: var(--surface); text-decoration: none;">Open Presenter Studio &rarr;</a>
+        <a href="/join" class="btn btn-success" style="text-decoration: none;">Join a Poll</a>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <div class="row" style="gap: 10px;">
+        <span class="brand-sticker">Klyro</span>
+        <span class="muted">Real-time audience polling</span>
+      </div>
+      <div class="row" style="gap: 16px;">
+        <a href="/presenter">Presenter Studio</a>
+        <a href="/join">Join Poll</a>
+      </div>
+    </footer>
   </main>
 
-  <script src="/participant.js" defer></script>
+  <script src="/landing.js" defer></script>
 </body>
 </html>

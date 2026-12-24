@@ -378,6 +378,14 @@
     }
   }
 
+  joinCodeInput.addEventListener('input', () => {
+    const upper = joinCodeInput.value.toUpperCase();
+    if (joinCodeInput.value !== upper) {
+      joinCodeInput.value = upper;
+    }
+    clearError();
+  });
+
   joinForm.addEventListener('submit', (e) => {
     e.preventDefault();
     void joinWithCode(joinCodeInput.value);

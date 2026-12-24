@@ -8,47 +8,80 @@
 </head>
 <body>
   <main class="container">
-    <header class="header">
+    <header class="header animate-in">
       <div class="brand-wrap">
-        <div class="brand">
+        <a href="/" class="brand" style="text-decoration: none;">
           <span class="brand-sticker">Klyro</span>
           <span>Studio</span>
-        </div>
+        </a>
         <span id="presenter-user-pill" class="badge badge-sky hidden" style="background: var(--sky);"></span>
       </div>
       <div class="row" style="gap: 8px;">
-        <a href="/join" class="nav-pill">Participant View</a>
+        <a href="/join" class="nav-pill">Join Session</a>
         <button id="logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Log Out</button>
       </div>
     </header>
 
     <!-- Auth Panel -->
-    <section id="auth-section" class="card stack container-narrow" style="margin: 0 auto;">
-      <div class="stack" style="gap: 6px;">
-        <span class="badge badge-waiting" style="align-self: flex-start;">Presenter Access</span>
-        <h1 id="auth-title">Presenter Login</h1>
-        <p class="muted">Sign in to build decks, manage questions, and run live polls.</p>
+    <section id="auth-section" class="auth-split animate-in delay-1">
+      <div class="card card-yellow stack" style="justify-content: space-between; margin-bottom: 0; gap: 20px;">
+        <div class="stack" style="gap: 14px;">
+          <span class="badge badge-active" style="align-self: flex-start;">Presenter Studio</span>
+          <h2 style="font-size: 1.9rem; line-height: 1.12;">Run live polls your audience actually enjoys.</h2>
+          <p style="font-weight: 500;">Build reusable question decks ahead of time and control every slide live from your laptop.</p>
+        </div>
+
+        <div class="stack" style="gap: 10px;">
+          <div class="auth-perk">
+            <span class="step-num" style="width: 32px; height: 32px; font-size: 0.85rem;">01</span>
+            <span>Create &amp; reorder MCQ decks</span>
+          </div>
+          <div class="auth-perk">
+            <span class="step-num" style="width: 32px; height: 32px; font-size: 0.85rem; background: var(--sky);">02</span>
+            <span>Instant 6-char join code + QR</span>
+          </div>
+          <div class="auth-perk">
+            <span class="step-num" style="width: 32px; height: 32px; font-size: 0.85rem; background: var(--mint);">03</span>
+            <span>Real-time WebSocket bar charts</span>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content: space-between; padding-top: 4px;">
+          <span style="font-size: 0.88rem; font-weight: 700;">Attending a poll?</span>
+          <a href="/join" class="nav-pill" style="background: var(--surface);">Join Session &rarr;</a>
+        </div>
       </div>
-      <hr class="ticket-divider" />
-      <form id="auth-form" class="stack">
-        <div id="display-name-group" class="hidden">
-          <label for="auth-name">Display Name</label>
-          <input id="auth-name" type="text" placeholder="Prof. Ada" />
+
+      <div class="card stack" style="margin-bottom: 0; justify-content: center; gap: 18px;">
+        <div class="stack" style="gap: 6px;">
+          <span class="badge badge-waiting" style="align-self: flex-start;">Presenter Access</span>
+          <h1 id="auth-title">Presenter Login</h1>
+          <p id="auth-subtitle" class="muted">Sign in to access your decks and launch live rooms.</p>
         </div>
-        <div>
-          <label for="auth-email">Email</label>
-          <input id="auth-email" type="email" placeholder="ada@klyro.app" required />
-        </div>
-        <div>
-          <label for="auth-password">Password</label>
-          <input id="auth-password" type="password" minlength="8" required />
-        </div>
-        <p id="auth-error" class="error-text hidden" role="alert"></p>
-        <div class="row">
-          <button id="auth-submit-btn" type="submit" class="btn">Log In</button>
-          <button id="auth-toggle-btn" type="button" class="btn btn-secondary">Need an account? Sign Up</button>
-        </div>
-      </form>
+
+        <hr class="ticket-divider" />
+
+        <form id="auth-form" class="stack" style="gap: 14px;">
+          <div id="display-name-group" class="hidden">
+            <label for="auth-name">Display Name</label>
+            <input id="auth-name" type="text" placeholder="Prof. Ada" autocomplete="name" />
+          </div>
+          <div>
+            <label for="auth-email">Email Address</label>
+            <input id="auth-email" type="email" placeholder="ada@klyro.app" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="auth-password">Password</label>
+            <div class="password-wrap">
+              <input id="auth-password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="current-password" required />
+              <button id="toggle-pw-btn" type="button" class="pw-toggle-btn" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <p id="auth-error" class="error-text hidden" role="alert"></p>
+          <button id="auth-submit-btn" type="submit" class="btn" style="width: 100%;">Log In &rarr;</button>
+          <button id="auth-toggle-btn" type="button" class="btn btn-secondary" style="width: 100%;">Need an account? Sign Up</button>
+        </form>
+      </div>
     </section>
 
     <!-- Studio Dashboard & Authoring -->
