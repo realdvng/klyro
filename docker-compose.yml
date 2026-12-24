@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: klyro-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-klyro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-klyro_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-klyro}
+    ports:
+      - "${POSTGRES_PORT:-5436}:5432"
+    volumes:
+      - klyro_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-klyro} -d ${POSTGRES_DB:-klyro}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    container_name: klyro-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-klyro}:${POSTGRES_PASSWORD:-klyro_dev_password}@db:5432/${POSTGRES_DB:-klyro}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-to-at-least-32-chars}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1d}
+    ports:
+      - "${HOST_PORT:-4100}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  klyro_pgdata:
