@@ -7,6 +7,7 @@ import {
   createQuestionSchema,
   optionIdParamSchema,
   questionIdParamSchema,
+  reorderOptionsSchema,
   reorderQuestionsSchema,
   updateOptionSchema,
   updateQuestionSchema,
@@ -55,6 +56,15 @@ export class QuestionsController {
       req.body,
     );
     res.status(201).json({ option });
+  };
+
+  reorderOptions = async (req: Request, res: Response): Promise<void> => {
+    const options = await this.service.reorderOptions(
+      req.authUser!.id,
+      getRouteParam(req, 'questionId'),
+      req.body,
+    );
+    res.status(200).json({ options });
   };
 
   updateOption = async (req: Request, res: Response): Promise<void> => {
@@ -111,6 +121,11 @@ export function createQuestionsRouters(
     '/:questionId/options',
     validateRequest({ params: questionIdParamSchema, body: createOptionSchema }),
     controller.createOption,
+  );
+  questionsRouter.put(
+    '/:questionId/options/order',
+    validateRequest({ params: questionIdParamSchema, body: reorderOptionsSchema }),
+    controller.reorderOptions,
   );
 
   const optionsRouter = Router();

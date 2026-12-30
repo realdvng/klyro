@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express, { type Express } from 'express';
@@ -26,7 +27,13 @@ export function createApp(
   roomManager?: SessionRoomManager,
 ): Express {
   const app = express();
-  const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+  const currentDir = path.dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    path.resolve(currentDir, 'public'),
+    path.resolve(currentDir, '..', 'dist', 'public'),
+    path.resolve(currentDir, '..', 'public'),
+  ];
+  const publicDir = candidates.find((dir) => existsSync(dir)) ?? candidates[1]!;
 
   app.use(helmet());
   app.use(express.json({ limit: '256kb' }));

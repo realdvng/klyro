@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klyro — Presenter Studio</title>
+</head>
+<body>
+  <main class="container container-full">
+    <header class="header animate-in">
+      <div class="brand-wrap">
+        <a href="/" class="brand" style="text-decoration: none;">
+          <span class="brand-sticker">Klyro</span>
+          <span>Studio</span>
+        </a>
+        <span id="presenter-user-pill" class="badge badge-sky hidden" style="background: var(--sky);"></span>
+      </div>
+      <div class="row" style="gap: 8px;">
+        <a href="/join" class="nav-pill">Join Session</a>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Log Out</button>
+      </div>
+    </header>
+
+    <!-- Auth Panel -->
+    <section id="auth-section" class="auth-split animate-in delay-1">
+      <div class="card card-yellow stack" style="justify-content: space-between; margin-bottom: 0; gap: 20px;">
+        <div class="stack" style="gap: 14px;">
+          <span class="badge badge-active" style="align-self: flex-start;">Presenter Studio</span>
+          <h2 style="font-size: 1.9rem; line-height: 1.12;">Run live polls your audience actually enjoys.</h2>
+          <p style="font-weight: 500;">Build reusable question decks ahead of time and control every slide live from your laptop.</p>
+        </div>
+
+        <div class="stack" style="gap: 10px;">
+          <div class="auth-perk">
+            <span class="step-num" style="width: 32px; height: 32px; font-size: 0.85rem;">01</span>
+            <span>Create &amp; reorder MCQ decks</span>
+          </div>
+          <div class="auth-perk">
+            <span class="step-num" style="width: 32px; height: 32px; font-size: 0.85rem; background: var(--sky);">02</span>
+            <span>Instant 6-char join code + QR</span>
+          </div>
+          <div class="auth-perk">
+            <span class="step-num" style="width: 32px; height: 32px; font-size: 0.85rem; background: var(--mint);">03</span>
+            <span>Real-time WebSocket bar charts</span>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content: space-between; padding-top: 4px;">
+          <span style="font-size: 0.88rem; font-weight: 700;">Attending a poll?</span>
+          <a href="/join" class="nav-pill" style="background: var(--surface);">Join Session &rarr;</a>
+        </div>
+      </div>
+
+      <div class="card stack" style="margin-bottom: 0; justify-content: center; gap: 18px;">
+        <div class="stack" style="gap: 6px;">
+          <span class="badge badge-waiting" style="align-self: flex-start;">Presenter Access</span>
+          <h1 id="auth-title">Presenter Login</h1>
+          <p id="auth-subtitle" class="muted">Sign in to access your decks and launch live rooms.</p>
+        </div>
+
+        <hr class="ticket-divider" />
+
+        <form id="auth-form" class="stack" style="gap: 14px;">
+          <div id="display-name-group" class="hidden">
+            <label for="auth-name">Display Name</label>
+            <input id="auth-name" type="text" placeholder="Prof. Ada" autocomplete="name" />
+          </div>
+          <div>
+            <label for="auth-email">Email Address</label>
+            <input id="auth-email" type="email" placeholder="ada@klyro.app" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="auth-password">Password</label>
+            <div class="password-wrap">
+              <input id="auth-password" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="current-password" required />
+              <button id="toggle-pw-btn" type="button" class="pw-toggle-btn" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <p id="auth-error" class="error-text hidden" role="alert"></p>
+          <button id="auth-submit-btn" type="submit" class="btn" style="width: 100%;">Log In &rarr;</button>
+          <button id="auth-toggle-btn" type="button" class="btn btn-secondary" style="width: 100%;">Need an account? Sign Up</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Studio Dashboard & Authoring -->
+    <section id="dashboard-section" class="stack hidden">
+      <!-- Screen 1: Menti-style Home / Decks Workspace -->
+      <div id="home-workspace" class="home-shell">
+        <aside class="home-sidebar">
+          <button id="sidebar-new-btn" type="button" class="btn" style="width: 100%;">+ New Deck</button>
+          <hr class="ticket-divider" style="margin: 6px 0;" />
+          <button type="button" class="sidebar-nav-btn is-active" data-nav="home">
+            <span>Home</span>
+            <span id="deck-count-badge" class="badge badge-waiting">0</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-nav="recents">
+            <span>Recents</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-nav="decks">
+            <span>My Decks</span>
+          </button>
+          <button type="button" class="sidebar-nav-btn" data-nav="templates">
+            <span>Templates</span>
+          </button>
+          <hr class="ticket-divider" style="margin: 6px 0;" />
+          <a href="/join" class="nav-pill" style="justify-content: center;">Join Session</a>
+        </aside>
+
+        <div class="stack" style="gap: 18px;">
+          <div class="card stack" style="margin-bottom: 0; gap: 14px;">
+            <div class="home-topbar" style="margin-bottom: 0;">
+              <div class="stack" style="gap: 2px;">
+                <h1 id="workspace-heading">Home</h1>
+                <p id="workspace-subheading" class="muted">Create, organize, and launch your interactive decks.</p>
+              </div>
+              <div class="row" style="gap: 8px;">
+                <button id="view-grid-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="true" title="Grid view">Grid</button>
+                <button id="view-list-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="false" title="List view">List</button>
+              </div>
+            </div>
+
+            <div class="row" style="gap: 12px;">
+              <form id="create-pres-form" class="row" style="flex: 1.3; min-width: 260px; gap: 8px;">
+                <input id="pres-title-input" type="text" placeholder="Create a new deck title..." required style="flex: 1;" />
+                <button type="submit" class="btn">+ Create</button>
+              </form>
+              <input
+                id="deck-search-input"
+                type="search"
+                placeholder="Search decks..."
+                aria-label="Search decks"
+                style="flex: 0.7; min-width: 180px;"
+              />
+            </div>
+          </div>
+
+          <div id="presentations-list" class="deck-cards-grid"></div>
+          <div id="templates-list" class="deck-cards-grid hidden"></div>
+        </div>
+      </div>
+
+      <!-- Screen 2: 3-Pane Menti Studio Editor -->
+      <div id="deck-editor" class="stack hidden" style="gap: 18px;">
+        <div class="studio-topbar">
+          <div class="row" style="gap: 10px;">
+            <button id="back-home-btn" type="button" class="btn btn-secondary btn-sm">&larr; All Decks</button>
+            <h2 id="selected-pres-title" style="font-size: 1.15rem;"></h2>
+            <button id="rename-pres-btn" type="button" class="btn btn-secondary btn-sm">Rename</button>
+            <button id="delete-pres-btn" type="button" class="btn btn-danger btn-sm">Delete</button>
+          </div>
+
+          <div class="studio-tabs" role="tablist">
+            <button id="tab-create-btn" type="button" class="studio-tab-btn is-active" role="tab" aria-selected="true">Create</button>
+            <button id="tab-results-btn" type="button" class="studio-tab-btn" role="tab" aria-selected="false">
+              Results <span id="results-session-count" class="mono">0</span>
+            </button>
+          </div>
+
+          <div class="row" style="gap: 8px;">
+            <a id="preview-join-link" href="/join" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration: none;">Preview</a>
+            <button id="launch-session-btn" type="button" class="btn btn-success">Start presentation &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Create Mode: 3-Pane Workspace -->
+        <div id="studio-create-pane" class="studio-3pane">
+          <!-- Left Rail: Drag-Reorderable Slide Filmstrip (SortableJS) -->
+          <aside class="slide-rail">
+            <button id="new-slide-btn" type="button" class="btn" style="width: 100%;">+ New slide</button>
+            <hr class="ticket-divider" style="margin: 2px 0;" />
+            <div id="questions-list" class="stack" style="gap: 10px;"></div>
+          </aside>
+
+          <!-- Center Stage: Clean Slide Tray + Hover Contextual Toolbars -->
+          <div class="center-workspace">
+            <!-- Shared Title Floating Hover Toolbar (mounted inside active title block) -->
+            <div id="title-hover-toolbar" class="hover-toolbar">
+              <select id="tb-font-select" class="tb-select" title="Font family">
+                <option value="sans">Sans</option>
+                <option value="serif">Serif</option>
+                <option value="mono">Mono</option>
+              </select>
+              <select id="tb-size-select" class="tb-select" title="Title size">
+                <option value="sm">S</option>
+                <option value="md" selected>M</option>
+                <option value="lg">L</option>
+                <option value="xl">XL</option>
+              </select>
+              <button id="tb-bold-btn" type="button" class="tb-btn" title="Bold"><strong>B</strong></button>
+              <button id="tb-italic-btn" type="button" class="tb-btn" title="Italic"><em>I</em></button>
+              <button id="tb-underline-btn" type="button" class="tb-btn" title="Underline"><u>U</u></button>
+              <button type="button" class="tb-btn tb-align-btn is-active" data-align="left" title="Align left">L</button>
+              <button type="button" class="tb-btn tb-align-btn" data-align="center" title="Align center">C</button>
+              <button type="button" class="tb-btn tb-align-btn" data-align="right" title="Align right">R</button>
+              <button type="button" class="tb-color-dot is-active" data-color="auto" style="background: linear-gradient(135deg, #f8fafc 50%, #111111 50%);" title="Auto color"></button>
+              <button type="button" class="tb-color-dot" data-color="#ffe500" style="background: #ffe500;" title="Yellow"></button>
+              <button type="button" class="tb-color-dot" data-color="#7bf1a8" style="background: #7bf1a8;" title="Mint"></button>
+              <button type="button" class="tb-color-dot" data-color="#ff6b6b" style="background: #ff6b6b;" title="Coral"></button>
+              <button type="button" class="tb-color-dot" data-color="#7dd3fc" style="background: #7dd3fc;" title="Sky"></button>
+              <input id="tb-color-picker" type="color" class="tb-color-picker" value="#ffe500" title="Custom color" />
+              <button id="tb-undo-btn" type="button" class="tb-btn" title="Undo">&#x21B6;</button>
+              <button id="tb-redo-btn" type="button" class="tb-btn" title="Redo">&#x21B7;</button>
+              <span class="drag-handle" data-drag-target="title" title="Drag to move">&#x283F; Move</span>
+            </div>
+
+            <div id="studio-stage-canvas" class="stage-canvas">
+              <div class="movable-block" data-block="joinPill" style="align-self: center;">
+                <div class="hover-toolbar">
+                  <button id="hover-hide-join-btn" type="button" class="tb-btn">Hide Joining Bar</button>
+                  <span class="drag-handle" title="Drag to move">&#x283F; Move</span>
+                </div>
+                <div id="stage-join-pill" class="stage-join-pill">
+                  Join at klyro/join &bull; Code appears when live
+                </div>
+              </div>
+
+              <!-- New Slide Inline Canvas Form -->
+              <form id="add-question-form" class="stack" style="flex: 1; justify-content: space-between; gap: 16px;">
+                <div id="new-slide-body" class="stage-content-body">
+                  <div id="new-title-block" class="movable-block stack" data-block="title" style="gap: 8px;">
+                    <input id="new-badge-input" class="stage-badge-input" type="text" maxlength="32" value="MULTIPLE CHOICE" placeholder="SLIDE TAG" />
+                    <div id="q-prompt-editor"></div>
+                    <input id="new-subtitle-input" class="stage-inline-subtitle" type="text" maxlength="160" placeholder="Add optional subtitle or instructions..." />
+                  </div>
+
+                  <div class="movable-block" data-block="chart">
+                    <div class="hover-toolbar">
+                      <button type="button" class="tb-btn hover-toggle-layout-btn">Switch Chart</button>
+                      <button type="button" class="tb-btn hover-cycle-palette-btn">Cycle Colors</button>
+                      <button type="button" class="tb-btn hover-cycle-shape-btn">Cycle Shape</button>
+                      <button id="draft-add-opt-btn" type="button" class="tb-btn">+ Option</button>
+                      <span class="drag-handle" title="Drag to move">&#x283F; Move</span>
+                    </div>
+                    <div id="draft-pie-wrap" class="stage-pie-wrap hidden">
+                      <canvas id="draft-pie-canvas"></canvas>
+                    </div>
+                    <div id="draft-stage-bars" class="vchart" style="height: 280px;">
+                      <div class="vchart-col">
+                        <div class="vchart-val">2</div>
+                        <div class="vchart-track"><div class="vchart-bar" style="height: 64%;"></div></div>
+                        <input id="opt-1-input" class="stage-inline-opt" type="text" placeholder="Option A *" required />
+                      </div>
+                      <div class="vchart-col">
+                        <div class="vchart-val">3</div>
+                        <div class="vchart-track"><div class="vchart-bar" style="height: 92%;"></div></div>
+                        <input id="opt-2-input" class="stage-inline-opt" type="text" placeholder="Option B *" required />
+                      </div>
+                      <div class="vchart-col">
+                        <div class="vchart-val">1</div>
+                        <div class="vchart-track"><div class="vchart-bar" style="height: 36%;"></div></div>
+                        <input id="opt-3-input" class="stage-inline-opt" type="text" placeholder="Option C" />
+                      </div>
+                      <div class="vchart-col">
+                        <div class="vchart-val">2</div>
+                        <div class="vchart-track"><div class="vchart-bar" style="height: 55%;"></div></div>
+                        <input id="opt-4-input" class="stage-inline-opt" type="text" placeholder="Option D" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row" style="justify-content: space-between;">
+                  <div class="row" style="gap: 8px;">
+                    <span id="stage-slide-counter" class="mono" style="font-size: 0.82rem; opacity: 0.82;">New Slide</span>
+                    <button id="tb-reset-pos-btn" type="button" class="btn btn-secondary btn-sm">Reset Layout</button>
+                    <button id="stage-expand-btn" type="button" class="btn btn-secondary btn-sm">Expand</button>
+                  </div>
+                  <div class="row" style="gap: 10px;">
+                    <span id="new-timer-pill" class="stage-timer-pill hidden"></span>
+                    <span id="new-response-pill" class="stage-response-pill">0 responses</span>
+                    <button type="submit" class="btn btn-success">+ Save Slide to Deck</button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Existing Selected Slide Inline Editor -->
+              <div id="slide-edit-panel" class="stack hidden" style="flex: 1; justify-content: space-between; gap: 16px;">
+                <div id="edit-slide-body" class="stage-content-body">
+                  <div id="edit-title-block" class="movable-block stack" data-block="title" style="gap: 8px;">
+                    <input id="edit-badge-input" class="stage-badge-input" type="text" maxlength="32" placeholder="SLIDE TAG" />
+                    <div class="row" style="gap: 10px; align-items: flex-start;">
+                      <div id="edit-prompt-editor" style="flex: 1;"></div>
+                      <button id="save-prompt-btn" type="button" class="btn btn-sm">Save Title</button>
+                    </div>
+                    <input id="edit-subtitle-input" class="stage-inline-subtitle" type="text" maxlength="160" placeholder="Add optional subtitle or instructions..." />
+                  </div>
+
+                  <div class="movable-block" data-block="chart">
+                    <div class="hover-toolbar">
+                      <button type="button" class="tb-btn hover-toggle-layout-btn">Switch Chart</button>
+                      <button type="button" class="tb-btn hover-cycle-palette-btn">Cycle Colors</button>
+                      <button type="button" class="tb-btn hover-cycle-shape-btn">Cycle Shape</button>
+                      <button id="hover-add-opt-btn" type="button" class="tb-btn">+ Option</button>
+                      <span class="drag-handle" title="Drag to move">&#x283F; Move</span>
+                    </div>
+                    <div id="edit-pie-wrap" class="stage-pie-wrap hidden">
+                      <canvas id="edit-pie-canvas"></canvas>
+                    </div>
+                    <div id="edit-options-list" class="vchart" style="height: 280px;"></div>
+                  </div>
+                </div>
+
+                <div class="row" style="justify-content: space-between;">
+                  <div class="row" style="gap: 8px;">
+                    <span id="edit-slide-counter" class="mono" style="font-size: 0.82rem; opacity: 0.82;">Slide 1</span>
+                    <button id="edit-reset-pos-btn" type="button" class="btn btn-secondary btn-sm">Reset Layout</button>
+                    <button id="edit-expand-btn" type="button" class="btn btn-secondary btn-sm">Expand</button>
+                  </div>
+                  <div class="row" style="gap: 10px;">
+                    <span id="edit-timer-pill" class="stage-timer-pill hidden"></span>
+                    <span id="edit-response-pill" class="stage-response-pill">0 responses</span>
+                    <button id="inspector-add-opt-btn" type="button" class="btn btn-secondary btn-sm">+ Add Option</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Tabbed Mentimeter-Style Inspector -->
+          <aside class="inspector-panel">
+            <div class="row" style="justify-content: space-between;">
+              <h3 id="inspector-heading">Customize Slide</h3>
+              <span class="badge badge-active">MCQ</span>
+            </div>
+
+            <div class="inspector-tabs" role="tablist" aria-label="Slide customization sections">
+              <button type="button" class="inspector-tab-btn is-active" data-inspector-tab="visuals" role="tab" aria-selected="true">Visuals</button>
+              <button type="button" class="inspector-tab-btn" data-inspector-tab="design" role="tab" aria-selected="false">Design</button>
+              <button type="button" class="inspector-tab-btn" data-inspector-tab="rules" role="tab" aria-selected="false">Rules</button>
+              <button type="button" class="inspector-tab-btn" data-inspector-tab="slide" role="tab" aria-selected="false">Slide</button>
+            </div>
+
+            <!-- Tab 1: Visuals (Chart, Arrangement, Colors) -->
+            <div id="inspector-pane-visuals" class="inspector-tab-pane">
+              <div class="stack" style="gap: 6px;">
+                <label>Question Format</label>
+                <div class="type-pill-grid">
+                  <div class="type-pill is-active"><span>Multiple Choice</span><span>&#x2713;</span></div>
+                  <div class="type-pill is-disabled"><span>Word Cloud</span><span>Soon</span></div>
+                  <div class="type-pill is-disabled"><span>Scales</span><span>Soon</span></div>
+                  <div class="type-pill is-disabled"><span>Open Ended</span><span>Soon</span></div>
+                </div>
+              </div>
+
+              <div class="stack" style="gap: 8px;">
+                <div>
+                  <label for="layout-select">Visualization Type</label>
+                  <select id="layout-select" class="type-select">
+                    <option value="vertical">Vertical Column Bars</option>
+                    <option value="horizontal">Horizontal Bars</option>
+                    <option value="donut">Donut Ring Chart</option>
+                    <option value="pie">Pie Chart</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="slide-layout-select">Slide Arrangement</label>
+                  <select id="slide-layout-select" class="type-select">
+                    <option value="full">Stacked (Title Above Chart)</option>
+                    <option value="split-left">Split (Title Left / Chart Right)</option>
+                    <option value="split-right">Split (Chart Left / Title Right)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="bar-palette-select">Chart Palette</label>
+                  <select id="bar-palette-select" class="type-select">
+                    <option value="multi">Vibrant Multi-Color</option>
+                    <option value="yellow">Electric Yellow</option>
+                    <option value="ocean">Ocean Blues</option>
+                    <option value="sunset">Sunset Warm</option>
+                    <option value="mono">Monochrome</option>
+                  </select>
+                </div>
+
+                <div class="row" style="gap: 8px;">
+                  <div style="flex: 1; min-width: 120px;">
+                    <label for="bar-shape-select">Bar Style</label>
+                    <select id="bar-shape-select" class="type-select">
+                      <option value="rounded">Rounded</option>
+                      <option value="sharp">Sharp (0px)</option>
+                      <option value="pill">Pill</option>
+                    </select>
+                  </div>
+                  <div style="flex: 1; min-width: 120px;">
+                    <label for="value-format-select">Values</label>
+                    <select id="value-format-select" class="type-select">
+                      <option value="both">Count + %</option>
+                      <option value="percent">% Only</option>
+                      <option value="count">Count Only</option>
+                      <option value="hidden">Hide Labels</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stack" style="gap: 6px;">
+                <label class="toggle-row" for="sort-votes-toggle">
+                  <span>Sort bars by votes</span>
+                  <input id="sort-votes-toggle" type="checkbox" />
+                </label>
+                <label class="toggle-row" for="show-baseline-toggle">
+                  <span>Show chart grid / baseline</span>
+                  <input id="show-baseline-toggle" type="checkbox" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Tab 2: Design (Themes, Textures, Typography, Apply All) -->
+            <div id="inspector-pane-design" class="inspector-tab-pane hidden">
+              <div class="stack" style="gap: 6px;">
+                <label>Slide Theme</label>
+                <div id="theme-swatches" class="theme-swatch-grid">
+                  <button type="button" class="theme-swatch-btn is-active" data-theme="dark">
+                    <span class="swatch-dot" style="background: #18181b;"></span>
+                    <span>Midnight Ink</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme="paper">
+                    <span class="swatch-dot" style="background: #fffdf5;"></span>
+                    <span>Paper Cream</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme="yellow">
+                    <span class="swatch-dot" style="background: #ffe500;"></span>
+                    <span>Electric Yellow</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme="sky">
+                    <span class="swatch-dot" style="background: #e0f2fe;"></span>
+                    <span>Cobalt Sky</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme="coral">
+                    <span class="swatch-dot" style="background: #ffe4e6;"></span>
+                    <span>Sunset Coral</span>
+                  </button>
+                  <button type="button" class="theme-swatch-btn" data-theme="mint">
+                    <span class="swatch-dot" style="background: #dcfce7;"></span>
+                    <span>Mint Studio</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="row" style="gap: 8px;">
+                <div style="flex: 1; min-width: 120px;">
+                  <label for="pattern-select">Surface Pattern</label>
+                  <select id="pattern-select" class="type-select">
+                    <option value="solid">Solid Surface</option>
+                    <option value="dots">Dot Grid</option>
+                    <option value="stripes">Diagonal Stripes</option>
+                  </select>
+                </div>
+                <div style="flex: 1; min-width: 120px;">
+                  <label for="density-select">Stage Spacing</label>
+                  <select id="density-select" class="type-select">
+                    <option value="standard">Standard</option>
+                    <option value="compact">Compact</option>
+                    <option value="spacious">Spacious</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="inspector-section-card">
+                <label style="margin-bottom: 0;">Title Typography</label>
+                <div class="row" style="gap: 8px;">
+                  <div style="flex: 1;">
+                    <label for="insp-font-select">Font</label>
+                    <select id="insp-font-select" class="type-select">
+                      <option value="sans">Sans</option>
+                      <option value="serif">Serif</option>
+                      <option value="mono">Mono</option>
+                    </select>
+                  </div>
+                  <div style="flex: 1;">
+                    <label for="insp-size-select">Size</label>
+                    <select id="insp-size-select" class="type-select">
+                      <option value="sm">Small</option>
+                      <option value="md" selected>Medium</option>
+                      <option value="lg">Large</option>
+                      <option value="xl">Extra Large</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row" style="gap: 6px; justify-content: space-between;">
+                  <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase;">Align</span>
+                  <div class="row" style="gap: 4px;">
+                    <button type="button" class="tb-btn insp-align-btn is-active" data-align="left">Left</button>
+                    <button type="button" class="tb-btn insp-align-btn" data-align="center">Center</button>
+                    <button type="button" class="tb-btn insp-align-btn" data-align="right">Right</button>
+                  </div>
+                </div>
+              </div>
+
+              <button id="apply-all-design-btn" type="button" class="btn btn-secondary btn-sm" style="width: 100%;">
+                Apply Theme &amp; Style to All Slides
+              </button>
+            </div>
+
+            <!-- Tab 3: Rules (Audience Visibility, Correct Answer, Countdown Timer) -->
+            <div id="inspector-pane-rules" class="inspector-tab-pane hidden">
+              <div class="stack" style="gap: 6px;">
+                <label class="toggle-row" for="show-join-info-toggle">
+                  <span>Show joining bar</span>
+                  <input id="show-join-info-toggle" type="checkbox" checked />
+                </label>
+                <label class="toggle-row" for="show-badge-toggle">
+                  <span>Show slide tag badge</span>
+                  <input id="show-badge-toggle" type="checkbox" checked />
+                </label>
+                <label class="toggle-row" for="show-response-toggle">
+                  <span>Show response counter</span>
+                  <input id="show-response-toggle" type="checkbox" checked />
+                </label>
+                <label class="toggle-row" for="allow-change-toggle">
+                  <span>Allow changing vote</span>
+                  <input id="allow-change-toggle" type="checkbox" checked />
+                </label>
+                <label class="toggle-row" for="highlight-correct-toggle">
+                  <span>Highlight correct answer</span>
+                  <input id="highlight-correct-toggle" type="checkbox" />
+                </label>
+              </div>
+
+              <div class="inspector-section-card">
+                <label style="margin-bottom: 0;">Countdown Timer</label>
+                <select id="timer-seconds-select" class="type-select">
+                  <option value="0">No Countdown Timer</option>
+                  <option value="15">15 seconds</option>
+                  <option value="30">30 seconds</option>
+                  <option value="60">60 seconds</option>
+                  <option value="90">90 seconds</option>
+                  <option value="120">2 minutes</option>
+                </select>
+                <label class="toggle-row" for="auto-lock-toggle" style="background: var(--surface);">
+                  <span>Auto-close voting at 00:00</span>
+                  <input id="auto-lock-toggle" type="checkbox" checked />
+                </label>
+              </div>
+
+              <div class="inspector-section-card">
+                <label style="margin-bottom: 0;">Correct Answer Key</label>
+                <div id="inspector-correct-list" class="stack" style="gap: 6px;"></div>
+              </div>
+            </div>
+
+            <!-- Tab 4: Slide (Meta Tags, Speaker Notes, Options Manager, Actions) -->
+            <div id="inspector-pane-slide" class="inspector-tab-pane hidden">
+              <div class="inspector-section-card">
+                <label for="insp-badge-input" style="margin-bottom: 0;">Slide Tag Badge</label>
+                <input id="insp-badge-input" type="text" maxlength="32" placeholder="MULTIPLE CHOICE" style="padding: 8px 10px; font-size: 0.85rem; box-shadow: none;" />
+                <div class="preset-chip-row">
+                  <button type="button" class="preset-chip badge-preset-btn" data-badge="MULTIPLE CHOICE">MCQ</button>
+                  <button type="button" class="preset-chip badge-preset-btn" data-badge="LIVE POLL">Live Poll</button>
+                  <button type="button" class="preset-chip badge-preset-btn" data-badge="QUIZ">Quiz</button>
+                  <button type="button" class="preset-chip badge-preset-btn" data-badge="ICEBREAKER">Icebreaker</button>
+                  <button type="button" class="preset-chip badge-preset-btn" data-badge="CHECK-IN">Check-in</button>
+                </div>
+
+                <label for="insp-subtitle-input" style="margin-top: 4px; margin-bottom: 0;">Subtitle / Prompt Hint</label>
+                <input id="insp-subtitle-input" type="text" maxlength="160" placeholder="Optional instruction for participants..." style="padding: 8px 10px; font-size: 0.85rem; box-shadow: none;" />
+              </div>
+
+              <div id="inspector-options-section" class="inspector-section-card hidden">
+                <div class="row" style="justify-content: space-between;">
+                  <label style="margin-bottom: 0;">Slide Options</label>
+                  <button id="inspector-shuffle-opt-btn" type="button" class="preset-chip">Shuffle Order</button>
+                </div>
+                <div id="inspector-options-list" class="stack" style="gap: 6px;"></div>
+                <button id="inspector-pane-add-opt-btn" type="button" class="btn btn-secondary btn-sm" style="width: 100%;">+ Add Option</button>
+              </div>
+
+              <div class="inspector-section-card">
+                <label for="speaker-notes-input" style="margin-bottom: 0;">Presenter Speaker Notes</label>
+                <textarea id="speaker-notes-input" rows="3" maxlength="500" placeholder="Private talking points shown only to you during the live session..." style="padding: 8px 10px; font-size: 0.85rem; box-shadow: none; resize: vertical;"></textarea>
+              </div>
+
+              <div class="row" style="gap: 8px;">
+                <button id="duplicate-slide-btn" type="button" class="btn btn-secondary btn-sm hidden" style="flex: 1;">Duplicate Slide</button>
+                <button id="inspector-delete-slide-btn" type="button" class="btn btn-danger btn-sm hidden" style="flex: 1;">Delete Slide</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Results Mode: Past Sessions History (Chart.js) -->
+        <div id="studio-results-pane" class="card stack hidden">
+          <div class="row" style="justify-content: space-between;">
+            <div class="stack" style="gap: 4px;">
+              <h2>Past Live Sessions</h2>
+              <p class="muted">Select any live run of this deck to inspect recorded vote totals.</p>
+            </div>
+            <button id="refresh-results-btn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div id="past-sessions-list" class="stack" style="gap: 10px;"></div>
+          <div id="past-session-detail" class="stage-canvas hidden" style="min-height: 360px;">
+            <div class="row" style="justify-content: space-between;">
+              <h3 id="past-session-question-title" class="stage-prompt" style="font-size: 1.4rem;"></h3>
+              <span id="past-session-total" class="badge badge-active">0 votes</span>
+            </div>
+            <div id="past-session-vchart" class="stack" style="gap: 10px;">
+              <div class="chartjs-stage-wrap"><canvas id="past-session-canvas"></canvas></div>
+              <div id="past-session-legend" class="chart-legend-strip"></div>
+            </div>
+            <div id="past-session-q-tabs" class="row" style="gap: 8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentimeter-Style Full-Screen Presentation Mode -->
+    <section id="live-section" class="live-stage-viewport hidden">
+      <div id="live-stage-canvas" class="stage-canvas live-fullscreen-canvas has-qr-visible">
+        <!-- Top-Left Status Cluster -->
+        <div class="live-corner-tl">
+          <span id="live-status-badge" class="badge badge-waiting">Waiting</span>
+          <span id="live-participant-count" class="badge badge-active">0 connected</span>
+          <span id="live-question-counter" class="badge badge-waiting hidden"></span>
+        </div>
+
+        <!-- Top-Center Mentimeter Joining Bar -->
+        <div id="live-join-overlay" class="live-join-float">
+          <span class="live-join-text">
+            Join at <strong id="join-url-text"></strong>
+          </span>
+          <span aria-hidden="true">&bull;</span>
+          <span class="live-join-code-wrap">
+            Code <strong id="live-join-code" class="live-join-code-inline"></strong>
+          </span>
+          <button id="copy-link-btn" type="button" class="dock-mini-btn" title="Copy join link">Copy</button>
+          <button id="close-join-overlay-btn" type="button" class="dock-mini-btn" title="Hide joining bar (C)" aria-label="Hide joining bar">&times;</button>
+        </div>
+
+        <!-- Top-Right Floating QR Card -->
+        <div id="live-qr-overlay" class="live-qr-float">
+          <div class="live-qr-head">
+            <span class="mono" style="font-size: 0.68rem; font-weight: 900; text-transform: uppercase;">Scan to join</span>
+            <div class="row" style="gap: 4px;">
+              <button id="zoom-qr-btn" type="button" class="dock-mini-btn" title="Enlarge QR">&#x2922;</button>
+              <button id="close-qr-overlay-btn" type="button" class="dock-mini-btn" title="Hide QR code (Q)" aria-label="Hide QR code">&times;</button>
+            </div>
+          </div>
+          <div class="qr-frame live-qr-frame">
+            <img id="live-qr-img" alt="QR Code to join session" />
+          </div>
+        </div>
+
+        <!-- Main Slide Stage Content -->
+        <div id="live-stage-body" class="stage-content-body live-main-body">
+          <div id="live-title-wrap" class="stack" style="gap: 10px;">
+            <span id="live-slide-badge" class="stage-badge-input hidden" style="pointer-events: none;"></span>
+            <h2 id="live-question-prompt" class="stage-prompt live-stage-prompt">Waiting to start...</h2>
+            <p id="live-question-subtitle" class="stage-inline-subtitle hidden" style="border: 0; padding: 0;"></p>
+          </div>
+
+          <div id="results-hidden-banner" class="status-banner hidden" style="color: var(--ink);">
+            Results are hidden on participant screens (anti-bandwagon mode). Click "Show Results" to reveal.
+          </div>
+
+          <div id="live-lobby-hint" class="live-lobby-card hidden">
+            <span class="mono" style="font-size: 0.92rem; font-weight: 800; opacity: 0.88;">
+              Audience can scan the QR or enter the code above. Press <strong>Start Session</strong> below when ready.
+            </span>
+          </div>
+
+          <div id="live-chart" class="stack" style="gap: 12px; width: 100%;">
+            <div class="chartjs-stage-wrap live-chart-wrap"><canvas id="live-chart-canvas"></canvas></div>
+            <div id="live-chart-legend" class="chart-legend-strip"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Stage Corners -->
+        <div class="live-stage-footer">
+          <div class="row" style="gap: 8px;">
+            <span id="live-timer-pill" class="stage-timer-pill hidden"></span>
+          </div>
+          <span id="live-total-votes" class="badge badge-active" style="font-size: 0.95rem; padding: 6px 14px;">0 votes</span>
+        </div>
+
+        <!-- Presenter Notes Floating Popover -->
+        <div id="live-speaker-notes-card" class="live-notes-popover hidden stack" style="gap: 4px;">
+          <div class="row" style="justify-content: space-between;">
+            <span class="mono" style="font-size: 0.72rem; font-weight: 900; text-transform: uppercase;">Presenter Notes</span>
+            <button id="close-notes-popover-btn" type="button" class="dock-mini-btn" aria-label="Close presenter notes">&times;</button>
+          </div>
+          <p id="live-speaker-notes-text" style="font-size: 0.92rem; font-weight: 600;"></p>
+        </div>
+
+        <!-- Bottom-Center Floating Presenter Bar -->
+        <div class="live-dock-hover-zone">
+          <button id="dock-restore-btn" type="button" class="dock-restore-pill hidden" title="Show presenter controls (B)">
+            &#x25B2; Controls
+          </button>
+          <div id="live-floating-dock" class="live-floating-dock">
+            <div class="dock-group">
+              <button id="ctrl-start-btn" type="button" class="btn btn-success dock-btn">Start Session</button>
+              <button id="ctrl-next-btn" type="button" class="btn dock-btn">Next &rarr;</button>
+              <div id="live-slide-jump" class="row" style="gap: 4px;"></div>
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <div class="dock-group">
+              <button id="ctrl-lock-btn" type="button" class="btn btn-secondary dock-btn">Close Voting</button>
+              <button id="ctrl-visibility-btn" type="button" class="btn btn-secondary dock-btn">Hide Results</button>
+              <button id="live-timer-start-btn" type="button" class="btn btn-secondary dock-btn hidden">Start Timer</button>
+              <button id="live-timer-reset-btn" type="button" class="btn btn-secondary dock-btn hidden">Reset</button>
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <div class="dock-group">
+              <button id="dock-toggle-join-btn" type="button" class="btn btn-secondary dock-btn is-toggled" title="Show/Hide Join Code bar (C)">Code</button>
+              <button id="dock-toggle-qr-btn" type="button" class="btn btn-secondary dock-btn is-toggled" title="Show/Hide QR Code (Q)">QR</button>
+              <button id="dock-toggle-notes-btn" type="button" class="btn btn-secondary dock-btn hidden" title="Show/Hide Speaker Notes (N)">Notes</button>
+              <button id="dock-fullscreen-btn" type="button" class="btn btn-secondary dock-btn" title="Browser Fullscreen (F)">Fullscreen</button>
+              <button id="dock-hide-bar-btn" type="button" class="btn btn-secondary dock-btn" title="Minimize floating bar (B)" aria-label="Minimize floating bar">&#x25BC;</button>
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <div class="dock-group">
+              <button id="ctrl-end-btn" type="button" class="btn btn-danger dock-btn">End</button>
+              <button id="back-to-decks-btn" type="button" class="btn btn-secondary dock-btn">Exit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/presenter.ts"></script>
+</body>
+</html>

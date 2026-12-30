@@ -11,6 +11,7 @@ import {
   SUPPORTED_QUESTION_TYPES_PHASE_1,
   type CreateOptionInput,
   type CreateQuestionInput,
+  type ReorderOptionsInput,
   type ReorderQuestionsInput,
   type UpdateOptionInput,
   type UpdateQuestionInput,
@@ -225,6 +226,44 @@ export class QuestionsService {
 
       await this.repo.deleteOptionAndCompact(client, existing.question_id, optionId);
       await this.repo.touchPresentation(client, existing.presentation_id);
+    });
+  }
+
+  async reorderOptions(
+    userId: string,
+    questionId: string,
+    input: ReorderOptionsInput,
+  ): Promise<OptionDetail[]> {
+    const uniqueIds = new Set(input.option_ids);
+    if (uniqueIds.size !== input.option_ids.length) {
+      throw new UnprocessableEntityError('option_ids must not contain duplicates.');
+    }
+
+    return withTransaction(this.pool, async (client) => {
+      const question = await this.repo.findQuestionWithOwner(client, questionId, true);
+      if (!question) {
+        throw new NotFoundError('Question not found.');
+      }
+      if (question.owner_id !== userId) {
+        throw new ForbiddenError('You do not have permission to reorder options on this question.');
+      }
+
+      const existingOptions = await this.repo.listOptionsByQuestion(client, questionId);
+      if (
+        existingOptions.length !== input.option_ids.length ||
+        existingOptions.some((o) => !uniqueIds.has(o.id))
+      ) {
+        throw new UnprocessableEntityError(
+          'option_ids must match the exact set of options on this question.',
+        );
+      }
+
+      for (const [index, optId] of input.option_ids.entries()) {
+        await this.repo.updateOptionPosition(client, optId, index);
+      }
+
+      await this.repo.touchPresentation(client, question.presentation_id);
+      return this.repo.listOptionsByQuestion(client, questionId);
     });
   }
 }

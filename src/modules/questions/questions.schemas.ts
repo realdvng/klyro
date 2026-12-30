@@ -46,6 +46,12 @@ export const reorderQuestionsSchema = z.object({
     .min(1, 'question_ids must contain at least one question ID'),
 });
 
+export const reorderOptionsSchema = z.object({
+  option_ids: z
+    .array(z.string().uuid('Each option_id must be a valid UUID'))
+    .min(2, 'option_ids must contain at least two option IDs'),
+});
+
 export const createOptionSchema = optionInputSchema;
 
 export const updateOptionSchema = z
@@ -73,5 +79,6 @@ export const optionIdParamSchema = z.object({
 export type CreateQuestionInput = z.infer<typeof createQuestionSchema>;
 export type UpdateQuestionInput = z.infer<typeof updateQuestionSchema>;
 export type ReorderQuestionsInput = z.infer<typeof reorderQuestionsSchema>;
+export type ReorderOptionsInput = z.infer<typeof reorderOptionsSchema>;
 export type CreateOptionInput = z.infer<typeof createOptionSchema>;
 export type UpdateOptionInput = z.infer<typeof updateOptionSchema>;

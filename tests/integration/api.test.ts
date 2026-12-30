@@ -198,6 +198,19 @@ describe('Klyro Phase 1 Core API (Postgres Testcontainer + Supertest)', () => {
     expect(patchQ1.status).toBe(200);
     expect(patchQ1.body.question.prompt).toBe('Updated CAP question?');
 
+    // Reorder options on Q1: swap [opt2, opt1, opt3] then edit and delete opt3
+    const q1OptIds = createQ1.body.question.options.map((o: { id: string }) => o.id);
+    const reorderOpts = await request(app)
+      .put(`/api/v1/questions/${q1Id}/options/order`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ option_ids: [q1OptIds[1], q1OptIds[0], q1OptIds[2]] });
+    expect(reorderOpts.status).toBe(200);
+    expect(reorderOpts.body.options.map((o: { id: string }) => o.id)).toEqual([
+      q1OptIds[1],
+      q1OptIds[0],
+      q1OptIds[2],
+    ]);
+
     const patchOpt = await request(app)
       .patch(`/api/v1/options/${opt3Id}`)
       .set('Authorization', `Bearer ${token}`)

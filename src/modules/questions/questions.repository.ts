@@ -284,6 +284,10 @@ export class QuestionsRepository {
     return row;
   }
 
+  async updateOptionPosition(db: Queryable, optionId: string, position: number): Promise<void> {
+    await db.query(`UPDATE options SET position = $2 WHERE id = $1`, [optionId, position]);
+  }
+
   async deleteOptionAndCompact(
     db: Queryable,
     questionId: string,
