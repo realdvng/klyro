@@ -394,4 +394,124 @@ describe('Phase 2 Live Sessions, State Rules, and Multi-Client WebSockets', () =
       await Promise.all([presenterWs.close(), p1Ws.close(), p2Ws.close(), p3Ws.close()]);
     }
   });
+
+  it('tracks participant nicknames, awards quiz points, and broadcasts the leaderboard', async () => {
+    const reg = await request(baseUrl).post('/api/v1/auth/register').send({
+      email: 'quiz@klyro.app',
+      password: 'Password123!',
+      display_name: 'Quiz Host',
+    });
+    const token = reg.body.access_token as string;
+
+    const pres = await request(baseUrl)
+      .post('/api/v1/presentations')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ title: 'Quiz Night' });
+    const presentationId = pres.body.presentation.id as string;
+
+    const q1Res = await request(baseUrl)
+      .post(`/api/v1/presentations/${presentationId}/questions`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        prompt: 'What is 2 + 2?',
+        settings: { points_base: 1000, speed_bonus: false },
+        options: [
+          { label: '4', is_correct: true },
+          { label: '5', is_correct: false },
+        ],
+      });
+    const q1 = q1Res.body.question as {
+      id: string;
+      options: Array<{ id: string; label: string; is_correct: boolean }>;
+    };
+
+    const launchRes = await request(baseUrl)
+      .post(`/api/v1/presentations/${presentationId}/sessions`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ start_immediately: true });
+    const session = launchRes.body.session as { id: string; join_code: string };
+
+    // Ada joins with nickname; Grace joins and updates nickname via PATCH /participant
+    const adaJoin = await request(baseUrl)
+      .post('/api/v1/sessions/join')
+      .send({ join_code: session.join_code, nickname: 'Ada' })
+      .expect(200);
+    expect(adaJoin.body.participant.nickname).toBe('Ada');
+
+    const graceJoin = await request(baseUrl)
+      .post('/api/v1/sessions/join')
+      .send({ join_code: session.join_code })
+      .expect(200);
+    const graceToken = graceJoin.body.participant.token as string;
+
+    const nickRes = await request(baseUrl)
+      .patch(`/api/v1/sessions/${session.id}/participant`)
+      .set('X-Participant-Token', graceToken)
+      .send({ nickname: 'Grace' })
+      .expect(200);
+    expect(nickRes.body.participant.nickname).toBe('Grace');
+
+    const adaToken = adaJoin.body.participant.token as string;
+    const adaWs = await connectWs(
+      `${wsBaseUrl}/ws/sessions/${session.id}?role=participant&token=${encodeURIComponent(adaToken)}`,
+    );
+
+    try {
+      // Ada answers correctly, Grace answers wrongly
+      await request(baseUrl)
+        .put(`/api/v1/sessions/${session.id}/questions/${q1.id}/vote`)
+        .set('X-Participant-Token', adaToken)
+        .send({ option_id: q1.options[0]!.id })
+        .expect(200);
+
+      await request(baseUrl)
+        .put(`/api/v1/sessions/${session.id}/questions/${q1.id}/vote`)
+        .set('X-Participant-Token', graceToken)
+        .send({ option_id: q1.options[1]!.id })
+        .expect(200);
+
+      // While voting is still open, correct_option_ids must NOT leak on participant /state
+      const openState = await request(baseUrl)
+        .get(`/api/v1/sessions/${session.id}/state`)
+        .set('X-Participant-Token', adaToken)
+        .expect(200);
+      expect(openState.body.session.correct_option_ids).toEqual([]);
+
+      // Presenter locks voting and turns on leaderboard_visible -> participants receive leaderboard.updated & scores
+      await request(baseUrl)
+        .patch(`/api/v1/sessions/${session.id}`)
+        .set('Authorization', `Bearer ${token}`)
+        .send({ voting_locked: true, leaderboard_visible: true })
+        .expect(200);
+
+      const lbEvent = await adaWs.waitForEvent((m) => m.event === 'leaderboard.updated');
+      const entries = lbEvent.data.entries as Array<{
+        display_name: string;
+        total_points: number;
+        last_question_points: number;
+      }>;
+      expect(entries[0]?.display_name).toBe('Ada');
+      expect(entries[0]?.total_points).toBe(1000);
+      expect(entries[0]?.last_question_points).toBe(1000);
+      expect(entries[1]?.display_name).toBe('Grace');
+      expect(entries[1]?.total_points).toBe(0);
+
+      const lockedState = await request(baseUrl)
+        .get(`/api/v1/sessions/${session.id}/state`)
+        .set('X-Participant-Token', adaToken)
+        .expect(200);
+      expect(lockedState.body.session.correct_option_ids).toEqual([q1.options[0]!.id]);
+      expect(lockedState.body.session.my_points_awarded).toBe(1000);
+      expect(lockedState.body.session.my_rank).toBe(1);
+
+      const presenterLb = await request(baseUrl)
+        .get(`/api/v1/sessions/${session.id}/leaderboard`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(200);
+      expect(presenterLb.body.leaderboard.has_quiz_scoring).toBe(true);
+      expect(presenterLb.body.leaderboard.entries).toHaveLength(2);
+    } finally {
+      await adaWs.close();
+    }
+  });
 });

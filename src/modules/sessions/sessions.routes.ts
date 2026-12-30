@@ -10,6 +10,7 @@ import {
   resultsQuerySchema,
   sessionIdParamSchema,
   sessionQuestionParamSchema,
+  updateParticipantSchema,
   updateSessionSchema,
 } from './sessions.schemas.js';
 import type { SessionsService } from './sessions.service.js';
@@ -112,6 +113,24 @@ export class SessionsController {
     res.status(200).json(payload);
   };
 
+  updateParticipant = async (req: Request, res: Response): Promise<void> => {
+    const token = extractParticipantToken(req);
+    const payload = await this.service.updateParticipantProfile(
+      getRouteParam(req, 'sessionId'),
+      token,
+      req.body,
+    );
+    res.status(200).json(payload);
+  };
+
+  leaderboard = async (req: Request, res: Response): Promise<void> => {
+    const leaderboard = await this.service.getLeaderboardForPresenter(
+      req.authUser!.id,
+      getRouteParam(req, 'sessionId'),
+    );
+    res.status(200).json({ leaderboard });
+  };
+
   castVote = async (req: Request, res: Response): Promise<void> => {
     const token = extractParticipantToken(req);
     const payload = await this.service.castVote(
@@ -175,6 +194,11 @@ export function createSessionsRouters(
     validateRequest({ params: sessionIdParamSchema }),
     controller.participantState,
   );
+  sessionsRouter.patch(
+    '/:sessionId/participant',
+    validateRequest({ params: sessionIdParamSchema, body: updateParticipantSchema }),
+    controller.updateParticipant,
+  );
   sessionsRouter.put(
     '/:sessionId/questions/:questionId/vote',
     validateRequest({ params: sessionQuestionParamSchema, body: castVoteSchema }),
@@ -187,6 +211,12 @@ export function createSessionsRouters(
     requireAuth,
     validateRequest({ params: sessionIdParamSchema }),
     controller.getDetail,
+  );
+  sessionsRouter.get(
+    '/:sessionId/leaderboard',
+    requireAuth,
+    validateRequest({ params: sessionIdParamSchema }),
+    controller.leaderboard,
   );
   sessionsRouter.post(
     '/:sessionId/start',

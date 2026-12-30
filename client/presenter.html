@@ -536,6 +536,19 @@
               </div>
 
               <div class="inspector-section-card">
+                <label style="margin-bottom: 0;">Quiz Points &amp; Scoring</label>
+                <select id="points-base-select" class="type-select">
+                  <option value="1000">1,000 pts (Standard Quiz)</option>
+                  <option value="500">500 pts (Half Weight)</option>
+                  <option value="0">0 pts (Unscored Poll)</option>
+                </select>
+                <label class="toggle-row" for="speed-bonus-toggle" style="background: var(--surface);">
+                  <span>Speed bonus for faster answers</span>
+                  <input id="speed-bonus-toggle" type="checkbox" checked />
+                </label>
+              </div>
+
+              <div class="inspector-section-card">
                 <label style="margin-bottom: 0;">Correct Answer Key</label>
                 <div id="inspector-correct-list" class="stack" style="gap: 6px;"></div>
               </div>
@@ -600,6 +613,10 @@
               <div id="past-session-legend" class="chart-legend-strip"></div>
             </div>
             <div id="past-session-q-tabs" class="row" style="gap: 8px;"></div>
+            <div id="past-session-leaderboard" class="stack hidden" style="gap: 8px; padding-top: 8px;">
+              <strong class="mono" style="font-size: 0.85rem; text-transform: uppercase;">Final Quiz Leaderboard</strong>
+              <div id="past-session-lb-list" class="lb-list"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -658,11 +675,21 @@
             <span class="mono" style="font-size: 0.92rem; font-weight: 800; opacity: 0.88;">
               Audience can scan the QR or enter the code above. Press <strong>Start Session</strong> below when ready.
             </span>
+            <div id="live-lobby-players" class="lobby-players-grid"></div>
           </div>
 
           <div id="live-chart" class="stack" style="gap: 12px; width: 100%;">
             <div class="chartjs-stage-wrap live-chart-wrap"><canvas id="live-chart-canvas"></canvas></div>
             <div id="live-chart-legend" class="chart-legend-strip"></div>
+          </div>
+
+          <div id="live-leaderboard-view" class="leaderboard-stage hidden">
+            <div class="row" style="justify-content: space-between;">
+              <span class="badge badge-waiting">Quiz Leaderboard</span>
+              <span id="live-leaderboard-meta" class="mono" style="font-size: 0.85rem; font-weight: 800;"></span>
+            </div>
+            <div id="live-podium-grid" class="podium-grid"></div>
+            <div id="live-leaderboard-list" class="lb-list"></div>
           </div>
         </div>
 
@@ -700,6 +727,7 @@
             <div class="dock-group">
               <button id="ctrl-lock-btn" type="button" class="btn btn-secondary dock-btn">Close Voting</button>
               <button id="ctrl-visibility-btn" type="button" class="btn btn-secondary dock-btn">Hide Results</button>
+              <button id="dock-leaderboard-btn" type="button" class="btn btn-secondary dock-btn" title="Show/Hide Quiz Leaderboard (P)">Leaderboard</button>
               <button id="live-timer-start-btn" type="button" class="btn btn-secondary dock-btn hidden">Start Timer</button>
               <button id="live-timer-reset-btn" type="button" class="btn btn-secondary dock-btn hidden">Reset</button>
             </div>

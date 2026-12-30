@@ -49,6 +49,15 @@ export const joinSessionSchema = z.object({
       (val) => /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6,8}$/.test(val),
       'Join code must be 6 unambiguous alphanumeric characters',
     ),
+  nickname: z.string().trim().min(1).max(40).optional(),
+});
+
+export const updateParticipantSchema = z.object({
+  nickname: z
+    .string()
+    .trim()
+    .min(1, 'Name cannot be empty')
+    .max(40, 'Name must be 40 characters or less'),
 });
 
 export const updateSessionSchema = z
@@ -56,12 +65,14 @@ export const updateSessionSchema = z
     active_question_id: z.string().uuid().optional(),
     voting_locked: z.boolean().optional(),
     results_visible: z.boolean().optional(),
+    leaderboard_visible: z.boolean().optional(),
   })
   .refine(
     (data) =>
       data.active_question_id !== undefined ||
       data.voting_locked !== undefined ||
-      data.results_visible !== undefined,
+      data.results_visible !== undefined ||
+      data.leaderboard_visible !== undefined,
     { message: 'At least one session control field must be provided' },
   );
 
@@ -75,5 +86,6 @@ export const castVoteSchema = z.object({
 
 export type LaunchSessionInput = z.infer<typeof launchSessionSchema>;
 export type JoinSessionInput = z.infer<typeof joinSessionSchema>;
+export type UpdateParticipantInput = z.infer<typeof updateParticipantSchema>;
 export type UpdateSessionInput = z.infer<typeof updateSessionSchema>;
 export type CastVoteInput = z.infer<typeof castVoteSchema>;

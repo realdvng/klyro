@@ -12,6 +12,7 @@ import {
   JOIN_CODE_ALPHABET,
   normalizeJoinCode,
 } from '../../src/modules/sessions/sessions.schemas.js';
+import { computeQuizPoints } from '../../src/modules/sessions/sessions.service.js';
 import { ConflictError, GoneError } from '../../src/shared/errors.js';
 
 describe('Phase 2 session helpers & state machine', () => {
@@ -82,5 +83,59 @@ describe('Phase 2 session helpers & state machine', () => {
     expect(() =>
       assertCanEnd({ status: 'ended', active_question_id: 'q1', voting_locked: true }),
     ).toThrowError(GoneError);
+  });
+
+  it('computes quiz points based on correctness, speed bonus, and points_base', () => {
+    const start = new Date('2026-12-31T00:00:00.000Z');
+
+    // Wrong option always earns 0
+    expect(
+      computeQuizPoints({
+        isCorrect: false,
+        settings: { points_base: 1000, speed_bonus: true, timer_seconds: 30 },
+        questionActivatedAt: start,
+        now: start,
+      }),
+    ).toBe(0);
+
+    // Instant correct answer earns full 1000
+    expect(
+      computeQuizPoints({
+        isCorrect: true,
+        settings: { points_base: 1000, speed_bonus: true, timer_seconds: 30 },
+        questionActivatedAt: start,
+        now: start,
+      }),
+    ).toBe(1000);
+
+    // Halfway through 30s window earns 750
+    expect(
+      computeQuizPoints({
+        isCorrect: true,
+        settings: { points_base: 1000, speed_bonus: true, timer_seconds: 30 },
+        questionActivatedAt: start,
+        now: new Date(start.getTime() + 15_000),
+      }),
+    ).toBe(750);
+
+    // Fixed points when speed_bonus is disabled
+    expect(
+      computeQuizPoints({
+        isCorrect: true,
+        settings: { points_base: 500, speed_bonus: false, timer_seconds: 30 },
+        questionActivatedAt: start,
+        now: new Date(start.getTime() + 25_000),
+      }),
+    ).toBe(500);
+
+    // Unscored poll earns 0 even when isCorrect is true
+    expect(
+      computeQuizPoints({
+        isCorrect: true,
+        settings: { points_base: 0 },
+        questionActivatedAt: start,
+        now: start,
+      }),
+    ).toBe(0);
   });
 });

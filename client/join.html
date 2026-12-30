@@ -20,8 +20,8 @@
     <section id="join-card" class="card stack animate-in delay-1">
       <div class="stack" style="gap: 6px;">
         <span class="badge badge-active" style="align-self: flex-start;">No Account Needed</span>
-        <h1>Join a Live Poll</h1>
-        <p class="muted">Type the 6-character code from the presenter's screen.</p>
+        <h1>Join a Live Session</h1>
+        <p class="muted">Enter the 6-character code and your display name for the leaderboard.</p>
       </div>
 
       <hr class="ticket-divider" />
@@ -41,6 +41,16 @@
             required
           />
         </div>
+        <div>
+          <label for="join-name-input">Your Name (for Quiz Leaderboard)</label>
+          <input
+            id="join-name-input"
+            type="text"
+            maxlength="40"
+            placeholder="e.g. Ada Lovelace"
+            autocomplete="name"
+          />
+        </div>
         <p id="join-error" class="error-text hidden" role="alert"></p>
         <button id="join-submit-btn" type="submit" class="btn">Enter Room &rarr;</button>
       </form>
@@ -50,14 +60,33 @@
       <div class="row" style="justify-content: space-between;">
         <span id="session-status-badge" class="badge badge-waiting">Waiting</span>
         <div class="row" style="gap: 8px;">
+          <button id="participant-name-pill" type="button" class="badge badge-waiting" style="cursor: pointer;" title="Click to set or edit your display name">
+            Set Name
+          </button>
+          <span id="participant-score-pill" class="badge badge-active hidden">0 pts</span>
           <span id="session-code-pill" class="badge hidden"></span>
           <button id="leave-btn" type="button" class="btn btn-secondary btn-sm">Leave</button>
         </div>
       </div>
 
-      <div id="waiting-view" class="card card-yellow stack hidden" style="margin-bottom: 0;">
-        <h2>You're in the room!</h2>
-        <p>Keep this tab open. The first question will appear automatically as soon as the presenter starts.</p>
+      <div id="waiting-view" class="card card-yellow stack hidden" style="margin-bottom: 0; gap: 14px;">
+        <div class="stack" style="gap: 4px;">
+          <h2>You're in the room!</h2>
+          <p>Keep this tab open. Questions will appear automatically as soon as the presenter starts.</p>
+        </div>
+
+        <form id="waiting-name-form" class="row" style="gap: 8px;">
+          <input
+            id="waiting-name-input"
+            type="text"
+            maxlength="40"
+            placeholder="Enter your name for the leaderboard..."
+            aria-label="Enter your name for the leaderboard"
+            style="flex: 1; min-width: 170px;"
+          />
+          <button id="waiting-name-btn" type="submit" class="btn btn-sm">Save Name</button>
+        </form>
+        <p id="waiting-name-status" class="mono muted hidden" style="font-size: 0.82rem; font-weight: 800;"></p>
       </div>
 
       <div id="question-view" class="stack hidden">
@@ -68,7 +97,16 @@
 
       <div id="ended-view" class="card card-sky stack hidden" style="margin-bottom: 0;">
         <h2>Session Ended</h2>
-        <p>Thanks for voting! Ready whenever you want to join another session.</p>
+        <p>Thanks for playing! Check your final rank and score below.</p>
+      </div>
+
+      <div id="participant-leaderboard" class="stack hidden" style="gap: 10px;">
+        <hr class="ticket-divider" />
+        <div class="row" style="justify-content: space-between;">
+          <strong>Leaderboard</strong>
+          <span id="participant-rank-badge" class="badge badge-waiting"></span>
+        </div>
+        <div id="participant-leaderboard-list" class="lb-list"></div>
       </div>
 
       <div id="participant-results" class="stack hidden" style="gap: 10px;">

@@ -11,14 +11,37 @@ export interface SessionStateEventData {
   status: SessionStatus;
   voting_locked: boolean;
   results_visible: boolean;
+  leaderboard_visible?: boolean;
   active_question: ActiveQuestionPublic | null;
   my_vote_option_id?: string | null;
+  my_points_awarded?: number | null;
+  my_total_points?: number;
+  my_rank?: number | null;
+  correct_option_ids?: string[];
 }
 
 export interface ResultsSnapshotData {
   question_id: string;
   total_votes: number;
   options: Array<OptionResultRow & { percentage: number }>;
+}
+
+export interface LeaderboardEntryData {
+  participant_id: string;
+  display_name: string;
+  has_nickname: boolean;
+  total_points: number;
+  answers_count: number;
+  correct_count: number;
+  last_question_points: number;
+}
+
+export interface LeaderboardSnapshotData {
+  session_id: string;
+  question_id: string | null;
+  participant_count: number;
+  has_quiz_scoring: boolean;
+  entries: LeaderboardEntryData[];
 }
 
 export interface SessionBroadcaster {
@@ -28,6 +51,12 @@ export interface SessionBroadcaster {
     version: number,
     data: ResultsSnapshotData,
     resultsVisible: boolean,
+  ): void;
+  broadcastLeaderboardUpdated(
+    sessionId: string,
+    version: number,
+    data: LeaderboardSnapshotData,
+    leaderboardVisible: boolean,
   ): void;
   broadcastSessionEnded(sessionId: string, version: number, endedAt: string): void;
 }
@@ -42,6 +71,7 @@ export interface SocketAuthVerifier {
     actorId: string;
     initialState: SessionStateEventData;
     initialResults: ResultsSnapshotData | null;
+    initialLeaderboard?: LeaderboardSnapshotData | null;
     version: number;
   }>;
 }
@@ -167,6 +197,19 @@ export class SessionRoomManager implements SessionBroadcaster {
             version: auth.version,
             sent_at: new Date().toISOString(),
             data: auth.initialResults,
+          });
+        }
+
+        if (
+          auth.initialLeaderboard &&
+          (auth.role === 'presenter' || auth.initialState.leaderboard_visible)
+        ) {
+          this.sendEvent(ws, {
+            event: 'leaderboard.updated',
+            session_id: sessionId,
+            version: auth.version,
+            sent_at: new Date().toISOString(),
+            data: auth.initialLeaderboard,
           });
         }
       });
@@ -333,6 +376,31 @@ export class SessionRoomManager implements SessionBroadcaster {
       if (
         client.ws.readyState === WebSocket.OPEN &&
         (client.role === 'presenter' || resultsVisible)
+      ) {
+        this.sendEvent(client.ws, payload);
+      }
+    }
+  }
+
+  broadcastLeaderboardUpdated(
+    sessionId: string,
+    version: number,
+    data: LeaderboardSnapshotData,
+    leaderboardVisible: boolean,
+  ): void {
+    const room = this.rooms.get(sessionId);
+    if (!room) return;
+    const payload = {
+      event: 'leaderboard.updated',
+      session_id: sessionId,
+      version,
+      sent_at: new Date().toISOString(),
+      data,
+    };
+    for (const client of room) {
+      if (
+        client.ws.readyState === WebSocket.OPEN &&
+        (client.role === 'presenter' || leaderboardVisible)
       ) {
         this.sendEvent(client.ws, payload);
       }

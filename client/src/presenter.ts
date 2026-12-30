@@ -52,6 +52,8 @@ interface SlideSettings {
   show_baseline: boolean;
   highlight_correct: boolean;
   allow_vote_change: boolean;
+  points_base: number;
+  speed_bonus: boolean;
   timer_seconds: number;
   auto_lock_on_timeout: boolean;
   font_family: 'sans' | 'serif' | 'mono';
@@ -107,9 +109,28 @@ interface SessionSummary {
   active_question_id: string | null;
   voting_locked: boolean;
   results_visible: boolean;
+  leaderboard_visible?: boolean;
   participant_count?: number;
   vote_count?: number;
   created_at: string;
+}
+
+interface LeaderboardEntry {
+  participant_id: string;
+  display_name: string;
+  has_nickname: boolean;
+  total_points: number;
+  answers_count: number;
+  correct_count: number;
+  last_question_points: number;
+}
+
+interface LeaderboardSnapshot {
+  session_id: string;
+  question_id: string | null;
+  participant_count: number;
+  has_quiz_scoring: boolean;
+  entries: LeaderboardEntry[];
 }
 
 interface ResultOption {
@@ -260,6 +281,8 @@ const showBadgeToggle = document.getElementById('show-badge-toggle') as HTMLInpu
 const showResponseToggle = document.getElementById('show-response-toggle') as HTMLInputElement;
 const highlightCorrectToggle = document.getElementById('highlight-correct-toggle') as HTMLInputElement;
 const allowChangeToggle = document.getElementById('allow-change-toggle') as HTMLInputElement;
+const pointsBaseSelect = document.getElementById('points-base-select') as HTMLSelectElement;
+const speedBonusToggle = document.getElementById('speed-bonus-toggle') as HTMLInputElement;
 const timerSecondsSelect = document.getElementById('timer-seconds-select') as HTMLSelectElement;
 const autoLockToggle = document.getElementById('auto-lock-toggle') as HTMLInputElement;
 const inspectorCorrectList = document.getElementById('inspector-correct-list')!;
@@ -284,10 +307,13 @@ const pastSessionTotal = document.getElementById('past-session-total')!;
 const pastSessionCanvas = document.getElementById('past-session-canvas') as HTMLCanvasElement;
 const pastSessionLegend = document.getElementById('past-session-legend')!;
 const pastSessionQTabs = document.getElementById('past-session-q-tabs')!;
+const pastSessionLeaderboard = document.getElementById('past-session-leaderboard')!;
+const pastSessionLbList = document.getElementById('past-session-lb-list')!;
 
 // Live Stage
 const liveStageCanvas = document.getElementById('live-stage-canvas')!;
 const liveStageBody = document.getElementById('live-stage-body')!;
+const liveTitleWrap = document.getElementById('live-title-wrap')!;
 const liveJoinOverlay = document.getElementById('live-join-overlay')!;
 const closeJoinOverlayBtn = document.getElementById('close-join-overlay-btn')!;
 const liveQrOverlay = document.getElementById('live-qr-overlay')!;
@@ -304,7 +330,12 @@ const liveParticipantCount = document.getElementById('live-participant-count')!;
 const liveQuestionCounter = document.getElementById('live-question-counter')!;
 const liveQuestionPrompt = document.getElementById('live-question-prompt')!;
 const liveLobbyHint = document.getElementById('live-lobby-hint')!;
+const liveLobbyPlayers = document.getElementById('live-lobby-players')!;
 const liveChartWrap = document.getElementById('live-chart')!;
+const liveLeaderboardView = document.getElementById('live-leaderboard-view')!;
+const liveLeaderboardMeta = document.getElementById('live-leaderboard-meta')!;
+const livePodiumGrid = document.getElementById('live-podium-grid')!;
+const liveLeaderboardList = document.getElementById('live-leaderboard-list')!;
 const liveTimerPill = document.getElementById('live-timer-pill')!;
 const liveTimerStartBtn = document.getElementById('live-timer-start-btn') as HTMLButtonElement;
 const liveTimerResetBtn = document.getElementById('live-timer-reset-btn') as HTMLButtonElement;
@@ -321,6 +352,7 @@ const dockRestoreBtn = document.getElementById('dock-restore-btn')!;
 const dockToggleJoinBtn = document.getElementById('dock-toggle-join-btn')!;
 const dockToggleQrBtn = document.getElementById('dock-toggle-qr-btn')!;
 const dockToggleNotesBtn = document.getElementById('dock-toggle-notes-btn')!;
+const dockLeaderboardBtn = document.getElementById('dock-leaderboard-btn') as HTMLButtonElement;
 const dockFullscreenBtn = document.getElementById('dock-fullscreen-btn')!;
 const dockHideBarBtn = document.getElementById('dock-hide-bar-btn')!;
 
@@ -373,6 +405,8 @@ const DEFAULT_SETTINGS: SlideSettings = {
   show_baseline: false,
   highlight_correct: false,
   allow_vote_change: true,
+  points_base: 1000,
+  speed_bonus: true,
   timer_seconds: 0,
   auto_lock_on_timeout: true,
   font_family: 'sans',
@@ -425,6 +459,7 @@ let liveSession: SessionSummary | null = null;
 let liveDeckQuestions: QuestionItem[] = [];
 let liveWs: WebSocket | null = null;
 let lastResults: ResultsSnapshot | null = null;
+let lastLeaderboard: LeaderboardSnapshot | null = null;
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 
 let slidesSortable: Sortable | null = null;
@@ -1280,6 +1315,8 @@ function renderToolbarAndInspector(): void {
   showBaselineToggle.checked = Boolean(settings.show_baseline);
   highlightCorrectToggle.checked = Boolean(settings.highlight_correct);
   allowChangeToggle.checked = settings.allow_vote_change !== false;
+  pointsBaseSelect.value = String(settings.points_base ?? 1000);
+  speedBonusToggle.checked = settings.speed_bonus !== false;
   timerSecondsSelect.value = String(settings.timer_seconds || 0);
   autoLockToggle.checked = settings.auto_lock_on_timeout !== false;
 
@@ -1836,9 +1873,12 @@ async function inspectPastSession(sessionId: string, questionIdOpt?: string): Pr
   const targetQId = questionIdOpt || qs[0]?.id;
   if (!targetQId) return;
 
-  const res = await apiFetch(
-    `/api/v1/sessions/${sessionId}/results?question_id=${encodeURIComponent(targetQId)}`,
-  );
+  const [res, lbRes] = await Promise.all([
+    apiFetch(
+      `/api/v1/sessions/${sessionId}/results?question_id=${encodeURIComponent(targetQId)}`,
+    ),
+    apiFetch(`/api/v1/sessions/${sessionId}/leaderboard`),
+  ]);
   if (!res.ok) return;
   const data = await res.json();
 
@@ -1870,6 +1910,19 @@ async function inspectPastSession(sessionId: string, questionIdOpt?: string): Pr
     btn.addEventListener('click', () => void inspectPastSession(sessionId, q.id));
     pastSessionQTabs.appendChild(btn);
   });
+
+  if (lbRes.ok) {
+    const lbPayload = await lbRes.json();
+    const lb = lbPayload.leaderboard as LeaderboardSnapshot | undefined;
+    if (lb && lb.entries.length > 0) {
+      pastSessionLeaderboard.classList.remove('hidden');
+      renderLeaderboardRows(pastSessionLbList, lb.entries.slice(0, 10));
+    } else {
+      pastSessionLeaderboard.classList.add('hidden');
+    }
+  } else {
+    pastSessionLeaderboard.classList.add('hidden');
+  }
 }
 
 async function openPresentation(
@@ -2188,6 +2241,12 @@ highlightCorrectToggle.addEventListener('change', () => {
 });
 allowChangeToggle.addEventListener('change', () => {
   void updateSlideSettings({ allow_vote_change: allowChangeToggle.checked });
+});
+pointsBaseSelect.addEventListener('change', () => {
+  void updateSlideSettings({ points_base: Number(pointsBaseSelect.value) });
+});
+speedBonusToggle.addEventListener('change', () => {
+  void updateSlideSettings({ speed_bonus: speedBonusToggle.checked });
 });
 timerSecondsSelect.addEventListener('change', () => {
   void updateSlideSettings({ timer_seconds: Number(timerSecondsSelect.value) || 0 });
@@ -2538,6 +2597,7 @@ async function launchSessionForDeck(presentationId: string): Promise<void> {
 
   liveSession = data.session;
   lastResults = null;
+  lastLeaderboard = null;
   liveShowJoinOverlay = true;
   liveShowQrOverlay = true;
   liveQrZoomed = false;
@@ -2623,11 +2683,138 @@ function updateLiveTimerDisplay(configuredSeconds: number): void {
   liveTimerStartBtn.textContent = liveTimerInterval ? 'Pause Timer' : 'Start Timer';
 }
 
+function renderLeaderboardRows(
+  listEl: HTMLElement,
+  entries: LeaderboardEntry[],
+  maxPtsInput?: number,
+): void {
+  listEl.innerHTML = '';
+  const maxPts = maxPtsInput ?? Math.max(1, entries[0]?.total_points ?? 1);
+
+  entries.forEach((entry, idx) => {
+    const row = document.createElement('div');
+    row.className = 'lb-row';
+
+    const rank = document.createElement('span');
+    rank.className = 'lb-rank-badge';
+    rank.textContent = String(idx + 1);
+
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = entry.display_name;
+
+    const track = document.createElement('div');
+    track.className = 'lb-bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'lb-bar-fill';
+    fill.style.width = `${Math.round((entry.total_points / maxPts) * 100)}%`;
+    track.appendChild(fill);
+
+    const scoreWrap = document.createElement('div');
+    scoreWrap.className = 'row';
+    scoreWrap.style.gap = '6px';
+    if (entry.last_question_points > 0) {
+      const delta = document.createElement('span');
+      delta.className = 'lb-delta-pill';
+      delta.textContent = `+${entry.last_question_points}`;
+      scoreWrap.appendChild(delta);
+    }
+    const pts = document.createElement('span');
+    pts.className = 'mono';
+    pts.style.fontWeight = '900';
+    pts.style.fontSize = '0.9rem';
+    pts.textContent = `${entry.total_points} pts`;
+    scoreWrap.appendChild(pts);
+
+    row.append(rank, nameEl, track, scoreWrap);
+    listEl.appendChild(row);
+  });
+}
+
+function renderLiveLobbyPlayers(lb: LeaderboardSnapshot | null): void {
+  liveLobbyPlayers.innerHTML = '';
+  if (!lb || lb.entries.length === 0) return;
+
+  lb.entries.slice(0, 24).forEach((entry) => {
+    const chip = document.createElement('span');
+    chip.className = 'lobby-player-chip';
+    chip.textContent = entry.display_name;
+    liveLobbyPlayers.appendChild(chip);
+  });
+  if (lb.entries.length > 24) {
+    const more = document.createElement('span');
+    more.className = 'lobby-player-chip';
+    more.textContent = `+${lb.entries.length - 24} more`;
+    liveLobbyPlayers.appendChild(more);
+  }
+}
+
+function renderLiveLeaderboard(lb: LeaderboardSnapshot | null): void {
+  lastLeaderboard = lb;
+  renderLiveLobbyPlayers(lb);
+
+  const entries = lb?.entries || [];
+  liveLeaderboardMeta.textContent = `${entries.length} player${entries.length === 1 ? '' : 's'}`;
+  livePodiumGrid.innerHTML = '';
+  liveLeaderboardList.innerHTML = '';
+
+  if (entries.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'status-banner';
+    empty.style.color = 'var(--ink)';
+    empty.textContent = 'No participants have joined yet.';
+    liveLeaderboardList.appendChild(empty);
+    return;
+  }
+
+  const topThree = entries.slice(0, 3);
+  const rankTitles = ['1st Place', '2nd Place', '3rd Place'];
+  topThree.forEach((entry, idx) => {
+    const card = document.createElement('div');
+    card.className = `podium-card rank-${idx + 1}`;
+
+    const badge = document.createElement('span');
+    badge.className = 'podium-rank';
+    badge.textContent = rankTitles[idx] || `#${idx + 1}`;
+
+    const name = document.createElement('div');
+    name.className = 'podium-name';
+    name.textContent = entry.display_name;
+
+    const score = document.createElement('div');
+    score.className = 'podium-score';
+    score.textContent = `${entry.total_points} pts`;
+
+    card.append(badge, name, score);
+
+    if (entry.last_question_points > 0) {
+      const delta = document.createElement('span');
+      delta.className = 'lb-delta-pill';
+      delta.textContent = `+${entry.last_question_points} this round`;
+      card.appendChild(delta);
+    }
+
+    livePodiumGrid.appendChild(card);
+  });
+
+  const rest = entries.slice(3, 10);
+  if (rest.length > 0) {
+    const maxPts = Math.max(1, entries[0]?.total_points ?? 1);
+    renderLeaderboardRows(liveLeaderboardList, rest, maxPts);
+    // Fix rank badges for 4th..10th
+    Array.from(liveLeaderboardList.children).forEach((rowEl, rIdx) => {
+      const badge = rowEl.querySelector('.lb-rank-badge');
+      if (badge) badge.textContent = String(rIdx + 4);
+    });
+  }
+}
+
 function renderLiveOverlayState(): void {
   const settings = getActiveLiveSlideSettings();
   const hasNotes = Boolean(
     liveSession && liveSession.status === 'active' && settings.speaker_notes,
   );
+  const showLeaderboard = Boolean(liveSession?.leaderboard_visible);
+  const isWaiting = liveSession?.status === 'waiting';
 
   liveJoinOverlay.classList.toggle('hidden', !liveShowJoinOverlay);
   liveQrOverlay.classList.toggle('hidden', !liveShowQrOverlay);
@@ -2636,6 +2823,12 @@ function renderLiveOverlayState(): void {
 
   dockToggleJoinBtn.classList.toggle('is-toggled', liveShowJoinOverlay);
   dockToggleQrBtn.classList.toggle('is-toggled', liveShowQrOverlay);
+  dockLeaderboardBtn.classList.toggle('is-toggled', showLeaderboard);
+  dockLeaderboardBtn.disabled = !liveSession || liveSession.status === 'waiting';
+
+  liveChartWrap.classList.toggle('hidden', Boolean(isWaiting || showLeaderboard));
+  liveTitleWrap.classList.toggle('hidden', showLeaderboard);
+  liveLeaderboardView.classList.toggle('hidden', !showLeaderboard);
 
   dockToggleNotesBtn.classList.toggle('hidden', !hasNotes);
   dockToggleNotesBtn.classList.toggle('is-toggled', hasNotes && liveShowNotes);
@@ -2817,6 +3010,7 @@ function connectPresenterWs(): void {
         liveSession!.status = msg.data.status as SessionSummary['status'];
         liveSession!.voting_locked = Boolean(msg.data.voting_locked);
         liveSession!.results_visible = msg.data.results_visible !== false;
+        liveSession!.leaderboard_visible = Boolean(msg.data.leaderboard_visible);
         const activeQ = msg.data.active_question as {
           id: string;
           prompt: string;
@@ -2835,6 +3029,8 @@ function connectPresenterWs(): void {
         renderLiveSlideJump();
       } else if (msg.event === 'results.updated') {
         renderLiveChart(msg.data as unknown as ResultsSnapshot);
+      } else if (msg.event === 'leaderboard.updated') {
+        renderLiveLeaderboard(msg.data as unknown as LeaderboardSnapshot);
       } else if (msg.event === 'session.ended') {
         liveSession!.status = 'ended';
         liveSession!.voting_locked = true;
@@ -2938,6 +3134,24 @@ closeJoinOverlayBtn.addEventListener('click', () => {
   liveShowJoinOverlay = false;
   renderLiveOverlayState();
 });
+dockLeaderboardBtn.addEventListener('click', async () => {
+  if (!liveSession || liveSession.status === 'waiting') return;
+  const nextVisible = !liveSession.leaderboard_visible;
+  if (liveSession.status === 'ended') {
+    liveSession.leaderboard_visible = nextVisible;
+    renderLiveOverlayState();
+    return;
+  }
+  const res = await apiFetch(`/api/v1/sessions/${liveSession.id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ leaderboard_visible: nextVisible }),
+  });
+  if (res.ok) {
+    const data = await res.json();
+    liveSession = data.session;
+    renderLiveControls();
+  }
+});
 dockToggleJoinBtn.addEventListener('click', () => {
   liveShowJoinOverlay = !liveShowJoinOverlay;
   renderLiveOverlayState();
@@ -2992,6 +3206,10 @@ window.addEventListener('keydown', (e) => {
   }
 
   const key = e.key.toLowerCase();
+  if (key === 'p' && !dockLeaderboardBtn.disabled) {
+    dockLeaderboardBtn.click();
+    return;
+  }
   if (key === 'q') {
     dockToggleQrBtn.click();
     return;

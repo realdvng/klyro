@@ -78,12 +78,19 @@ test('full live session flow: presenter creates deck, participant joins by code,
     await presenterPage.click('#create-pres-form button[type="submit"]');
     await expect(presenterPage.locator('#selected-pres-title')).toHaveText('E2E Live Architecture Quiz');
 
-    // Add Question 1
+    // Add Question 1 & mark option A ("WebSockets") as correct for quiz leaderboard
     await presenterPage.fill('#q-prompt-input', 'Which protocol is full-duplex?');
     await presenterPage.fill('#opt-1-input', 'WebSockets');
     await presenterPage.fill('#opt-2-input', 'HTTP Polling');
     await presenterPage.click('#add-question-form button[type="submit"]');
     await expect(presenterPage.locator('#questions-list')).toContainText('Which protocol is full-duplex?');
+
+    await presenterPage.locator('#questions-list .slide-thumb-card').first().click();
+    await presenterPage.locator('#edit-options-list button[title="Mark as correct answer"]').first().click();
+    await expect(
+      presenterPage.locator('#edit-options-list button[title="Mark as correct answer"]').first(),
+    ).toHaveClass(/btn-success/);
+    await presenterPage.click('#new-slide-btn');
 
     // Add Question 2
     await presenterPage.fill('#q-prompt-input', 'Where is authoritative vote state stored?');
@@ -100,13 +107,17 @@ test('full live session flow: presenter creates deck, participant joins by code,
     await expect(presenterPage.locator('#live-qr-img')).toHaveAttribute('src', /\/qr\.svg$/);
     const joinCode = (await presenterPage.locator('#live-join-code').textContent())!.trim();
 
-    // 3. Participant lands on home page (/), enters code in hero join bar -> navigates to /join/:code
+    // 3. Participant lands on home page (/), enters code in hero join bar -> navigates to /join/:code & sets name
     await participantPage.goto(`${baseUrl}/`);
     await expect(participantPage.locator('.hero-title')).toContainText('Turn every room into a');
     await participantPage.fill('#landing-code-input', joinCode);
     await participantPage.click('#landing-join-form button[type="submit"]');
     await expect(participantPage).toHaveURL(new RegExp(`/join/${joinCode}$`));
     await expect(participantPage.locator('#waiting-view')).toBeVisible();
+    await participantPage.fill('#waiting-name-input', 'Ada');
+    await participantPage.click('#waiting-name-btn');
+    await expect(participantPage.locator('#waiting-name-status')).toContainText('Ada');
+    await expect(presenterPage.locator('#live-lobby-players')).toContainText('Ada');
     await expect(presenterPage.locator('#live-participant-count')).toHaveText('1 connected');
 
     // 4. Presenter starts session -> Participant immediately receives Q1
@@ -125,10 +136,17 @@ test('full live session flow: presenter creates deck, participant joins by code,
     await expect(participantPage.locator('#question-prompt')).toHaveText('Which protocol is full-duplex?');
     await expect(participantPage.getByRole('button', { name: /WebSockets/ })).toHaveClass(/selected/);
 
-    // 7. Presenter closes voting -> Participant buttons disabled
+    // 7. Presenter closes voting & reveals Quiz Leaderboard -> shows Ada with points
     await presenterPage.click('#ctrl-lock-btn');
     await expect(participantPage.locator('#session-status-badge')).toHaveText('Voting Closed');
     await expect(participantPage.getByRole('button', { name: /WebSockets/ })).toBeDisabled();
+    await expect(participantPage.locator('#vote-status-msg')).toContainText('Correct answer!');
+
+    await presenterPage.click('#dock-leaderboard-btn');
+    await expect(presenterPage.locator('#live-leaderboard-view')).toBeVisible();
+    await expect(presenterPage.locator('#live-podium-grid')).toContainText('Ada');
+    await expect(participantPage.locator('#participant-leaderboard')).toBeVisible();
+    await expect(participantPage.locator('#participant-leaderboard-list')).toContainText('Ada');
 
     // 8. Presenter advances to Q2 -> Participant votes for "PostgreSQL"
     await presenterPage.click('#ctrl-next-btn');
