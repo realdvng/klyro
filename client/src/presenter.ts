@@ -368,7 +368,7 @@ const toastBanner = document.getElementById('toast-banner')!;
 const LETTERS = 'ABCDEFGHIJ';
 const THUMB_COLORS = ['#99e2d2', '#f3b5d2', '#b9aeff', '#93c5fd'];
 const FONT_MAP: Record<string, string> = {
-  sans: "'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  sans: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   serif: 'Georgia, "Times New Roman", serif',
   mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 };

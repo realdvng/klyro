@@ -83,6 +83,10 @@
         "displayName": "Body",
         "purpose": "UI labels, descriptions, and poll option copy."
       },
+      "ui": {
+        "displayName": "UI Sans (IBM Plex Sans)",
+        "purpose": "Studio controls, topbars, forms, and participant app chrome."
+      },
       "code": {
         "displayName": "Code",
         "purpose": "Room join codes, timers, and numeric scores."
@@ -196,6 +200,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "1a8f044b27a8d6b36ae2a010e02eae4bee4eda2743c99f3499280498df1e4e1d"
+    "digest": "bebf94d52f4df708d421b9602ad5ef436fb9ebb73a65d9023d09453b0de653b4"
   }
 }

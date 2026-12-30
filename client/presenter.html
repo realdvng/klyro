@@ -8,9 +8,9 @@
 </head>
 <body class="studio-page">
   <header class="header subpage-header">
-    <div class="brand-wrap">
-      <a href="/" class="brand-wrap">
-        <svg class="brand-cloud-svg" viewBox="0 0 44 28" fill="none" aria-hidden="true" style="width: 38px; height: 24px;">
+    <div class="brand-wrap" style="gap: 0.65rem;">
+      <a href="/" class="brand-wrap" style="gap: 0.55rem;">
+        <svg class="brand-cloud-svg subpage-cloud-svg" viewBox="0 0 44 28" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="klyroCloudStudio" x1="2" y1="6" x2="42" y2="24" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#8de3d2" />
@@ -20,14 +20,15 @@
           </defs>
           <path d="M12.5 24.5h20.2c4.4 0 7.8-3.2 7.8-7.2 0-3.7-2.8-6.7-6.5-7.1C32.5 5.4 28 2 22.6 2c-5.9 0-10.8 4.2-11.8 9.8C6.6 12.3 3.5 15.6 3.5 19.6c0 2.7 2.2 4.9 4.9 4.9h4.1Z" stroke="url(#klyroCloudStudio)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span class="brand" style="font-size: 1.45rem;">Klyro</span>
+        <span class="brand subpage-brand">Klyro</span>
       </a>
-      <span class="brand-sticker">Studio</span>
-      <span id="presenter-user-pill" class="badge badge-sky hidden"></span>
+      <span class="app-brand-sep" aria-hidden="true">/</span>
+      <span class="app-section-label">Studio</span>
     </div>
-    <div class="row" style="gap: 10px;">
-      <a href="/join" class="spectral-pill-btn">Join Session</a>
-      <button id="logout-btn" type="button" class="btn btn-secondary btn-sm hidden">Log Out</button>
+    <div class="row" style="gap: 8px; flex-wrap: nowrap;">
+      <span id="presenter-user-pill" class="app-user-chip hidden"></span>
+      <a href="/join" class="spectral-pill-btn subpage-cta-pill">Join Session</a>
+      <button id="logout-btn" type="button" class="ghost-link-btn app-logout-btn hidden">Log Out</button>
     </div>
   </header>
 
@@ -107,15 +108,15 @@
     </section>
 
     <!-- Studio Dashboard & Authoring -->
-    <section id="dashboard-section" class="container container-full stack hidden">
+    <section id="dashboard-section" class="app-workspace-shell stack hidden" style="gap: 0;">
       <!-- Screen 1: Menti-style Home / Decks Workspace -->
       <div id="home-workspace" class="home-shell">
         <aside class="home-sidebar">
-          <button id="sidebar-new-btn" type="button" class="btn" style="width: 100%;">+ New Deck</button>
+          <button id="sidebar-new-btn" type="button" class="btn app-btn-sm" style="width: 100%; height: 38px;">+ New Deck</button>
           <div class="sidebar-divider"></div>
           <button type="button" class="sidebar-nav-btn is-active" data-nav="home">
             <span>Home</span>
-            <span id="deck-count-badge" class="badge badge-waiting">0</span>
+            <span id="deck-count-badge" class="app-count-pill">0</span>
           </button>
           <button type="button" class="sidebar-nav-btn" data-nav="recents">
             <span>Recents</span>
@@ -131,11 +132,11 @@
         </aside>
 
         <div class="home-main stack" style="gap: 20px;">
-          <div class="home-header-block stack" style="gap: 16px;">
+          <div class="home-header-block stack" style="gap: 14px;">
             <div class="home-topbar" style="margin-bottom: 0;">
-              <div class="stack" style="gap: 4px;">
+              <div class="stack" style="gap: 2px;">
                 <h1 id="workspace-heading" class="workspace-title">Home</h1>
-                <p id="workspace-subheading" class="muted">Create, organize, and launch your interactive decks.</p>
+                <p id="workspace-subheading" class="muted" style="font-size: 0.88rem; margin: 0;">Create, organize, and launch your interactive decks.</p>
               </div>
               <div class="segmented-control" role="group" aria-label="Layout toggle">
                 <button id="view-grid-btn" type="button" class="segmented-btn is-active" aria-pressed="true" title="Grid view">Grid</button>
@@ -164,25 +165,26 @@
       </div>
 
       <!-- Screen 2: 3-Pane Menti Studio Editor -->
-      <div id="deck-editor" class="stack hidden" style="gap: 18px;">
+      <div id="deck-editor" class="stack hidden" style="gap: 0;">
         <div class="studio-topbar">
-          <div class="row" style="gap: 10px;">
-            <button id="back-home-btn" type="button" class="btn btn-secondary btn-sm">&larr; All Decks</button>
-            <h2 id="selected-pres-title" style="font-size: 1.15rem;"></h2>
-            <button id="rename-pres-btn" type="button" class="btn btn-secondary btn-sm">Rename</button>
-            <button id="delete-pres-btn" type="button" class="btn btn-danger btn-sm">Delete</button>
+          <div class="studio-topbar-left">
+            <button id="back-home-btn" type="button" class="ghost-link-btn" style="font-size: 0.85rem; white-space: nowrap;">&larr; Decks</button>
+            <span class="topbar-sep" aria-hidden="true"></span>
+            <h2 id="selected-pres-title" class="studio-deck-title"></h2>
+            <button id="rename-pres-btn" type="button" class="ghost-link-btn" style="font-size: 0.8rem;">Rename</button>
+            <button id="delete-pres-btn" type="button" class="ghost-danger-btn" style="font-size: 0.8rem;">Delete</button>
           </div>
 
-          <div class="studio-tabs" role="tablist">
+          <div class="studio-tabs segmented-control" role="tablist">
             <button id="tab-create-btn" type="button" class="studio-tab-btn is-active" role="tab" aria-selected="true">Create</button>
             <button id="tab-results-btn" type="button" class="studio-tab-btn" role="tab" aria-selected="false">
-              Results <span id="results-session-count" class="mono">0</span>
+              Results <span id="results-session-count" class="app-count-pill">0</span>
             </button>
           </div>
 
-          <div class="row" style="gap: 8px;">
+          <div class="studio-topbar-right">
             <a id="preview-join-link" href="/join" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration: none;">Preview</a>
-            <button id="launch-session-btn" type="button" class="btn btn-success">Start presentation &rarr;</button>
+            <button id="launch-session-btn" type="button" class="btn btn-success btn-sm" style="padding: 0.46rem 1.05rem;">Start presentation &rarr;</button>
           </div>
         </div>
 
@@ -283,16 +285,16 @@
                   </div>
                 </div>
 
-                <div class="row" style="justify-content: space-between;">
-                  <div class="row" style="gap: 8px;">
-                    <span id="stage-slide-counter" class="mono" style="font-size: 0.82rem; opacity: 0.82;">New Slide</span>
-                    <button id="tb-reset-pos-btn" type="button" class="btn btn-secondary btn-sm">Reset Layout</button>
-                    <button id="stage-expand-btn" type="button" class="btn btn-secondary btn-sm">Expand</button>
+                <div class="stage-canvas-footer">
+                  <div class="row" style="gap: 6px;">
+                    <span id="stage-slide-counter" class="stage-meta-text">New Slide</span>
+                    <button id="tb-reset-pos-btn" type="button" class="stage-ghost-btn">Reset layout</button>
+                    <button id="stage-expand-btn" type="button" class="stage-ghost-btn">Expand</button>
                   </div>
-                  <div class="row" style="gap: 10px;">
+                  <div class="row" style="gap: 8px;">
                     <span id="new-timer-pill" class="stage-timer-pill hidden"></span>
                     <span id="new-response-pill" class="stage-response-pill">0 responses</span>
-                    <button type="submit" class="btn btn-success">+ Save Slide to Deck</button>
+                    <button type="submit" class="btn btn-success btn-sm" style="padding: 0.42rem 0.95rem;">+ Save Slide</button>
                   </div>
                 </div>
               </form>
@@ -304,7 +306,7 @@
                     <input id="edit-badge-input" class="stage-badge-input" type="text" maxlength="32" placeholder="SLIDE TAG" />
                     <div class="row" style="gap: 10px; align-items: flex-start;">
                       <div id="edit-prompt-editor" style="flex: 1;"></div>
-                      <button id="save-prompt-btn" type="button" class="btn btn-sm">Save Title</button>
+                      <button id="save-prompt-btn" type="button" class="stage-ghost-btn">Save title</button>
                     </div>
                     <input id="edit-subtitle-input" class="stage-inline-subtitle" type="text" maxlength="160" placeholder="Add optional subtitle or instructions..." />
                   </div>
@@ -324,16 +326,16 @@
                   </div>
                 </div>
 
-                <div class="row" style="justify-content: space-between;">
-                  <div class="row" style="gap: 8px;">
-                    <span id="edit-slide-counter" class="mono" style="font-size: 0.82rem; opacity: 0.82;">Slide 1</span>
-                    <button id="edit-reset-pos-btn" type="button" class="btn btn-secondary btn-sm">Reset Layout</button>
-                    <button id="edit-expand-btn" type="button" class="btn btn-secondary btn-sm">Expand</button>
+                <div class="stage-canvas-footer">
+                  <div class="row" style="gap: 6px;">
+                    <span id="edit-slide-counter" class="stage-meta-text">Slide 1</span>
+                    <button id="edit-reset-pos-btn" type="button" class="stage-ghost-btn">Reset layout</button>
+                    <button id="edit-expand-btn" type="button" class="stage-ghost-btn">Expand</button>
                   </div>
-                  <div class="row" style="gap: 10px;">
+                  <div class="row" style="gap: 8px;">
                     <span id="edit-timer-pill" class="stage-timer-pill hidden"></span>
                     <span id="edit-response-pill" class="stage-response-pill">0 responses</span>
-                    <button id="inspector-add-opt-btn" type="button" class="btn btn-secondary btn-sm">+ Add Option</button>
+                    <button id="inspector-add-opt-btn" type="button" class="stage-ghost-btn">+ Add option</button>
                   </div>
                 </div>
               </div>
@@ -617,7 +619,7 @@
         </div>
 
         <!-- Results Mode: Past Sessions History (Chart.js) -->
-        <div id="studio-results-pane" class="stack hidden">
+        <div id="studio-results-pane" class="studio-results-shell stack hidden">
           <div class="row" style="justify-content: space-between;">
             <div class="stack" style="gap: 4px;">
               <h2>Past Live Sessions</h2>

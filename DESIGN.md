@@ -40,6 +40,12 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
+  ui:
+    fontFamily: "IBM Plex Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontSize: "0.94rem"
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: "-0.011em"
   code:
     fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "1rem"
@@ -109,7 +115,7 @@ Pure cloud white and cool mist establish calm legibility, punctuated only by pas
 - **Hairline Borders** (`#e2e8f0`, `#cbd5e1`): 1px structural dividers across navbars, panes, and cards.
 
 ## Typography
-**Display / Body / Code Fonts:** Self-hosted `Sarabun` (weights `300`, `400`, `500`, `600`, `700`) provides humanist openness at light display weights (`300`) and legible precision in UI controls; `JetBrains Mono` renders session codes, point tallies, and timers cleanly.
+**Display / UI / Body / Code Fonts:** Self-hosted `Sarabun` (weights `300`–`700`) provides light humanist openness on the landing showcase, while `IBM Plex Sans` (`400`–`700`) brings crisp, neutral enterprise software clarity to Presenter Studio, authentication forms, and participant controls; `JetBrains Mono` renders session codes, point tallies, and timers cleanly.
 
 ### Hierarchy
 - **Display** (`Sarabun` `300`, `clamp(2.4rem, 4.46vw, 3.75rem)`, `line-height: 1.12`, `-0.025em`): Landing hero headline with `text-wrap: balance`.
