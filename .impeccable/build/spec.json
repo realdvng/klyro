@@ -1,0 +1,757 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-30T19:42:51.791Z",
+  "comp": ".impeccable/mocks/comp-2.png",
+  "warnings": [
+    "region cloud-horizon: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [
+    "F5"
+  ],
+  "compSize": {
+    "width": 1344,
+    "height": 756
+  },
+  "aspect": 1.7778,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#f5f6f7",
+      "coverage": 0.9421
+    },
+    {
+      "hex": "#dcd9f0",
+      "coverage": 0.0432
+    },
+    {
+      "hex": "#1e2232",
+      "coverage": 0.0055
+    },
+    {
+      "hex": "#daf5eb",
+      "coverage": 0.0051
+    },
+    {
+      "hex": "#a8acb1",
+      "coverage": 0.004
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.3056,
+      "strength": 0.415
+    },
+    {
+      "y": 0.3472,
+      "strength": 0.2975
+    },
+    {
+      "y": 0.3889,
+      "strength": 0.2122
+    },
+    {
+      "y": 0.7361,
+      "strength": 0.2494
+    }
+  ],
+  "regions": [
+    {
+      "id": "cloud-horizon",
+      "kind": "plate",
+      "note": "luminous sunlit cloud-edge sky band with natural mint, rose, and violet diffraction fringe",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0,
+        "y": 0.0979,
+        "w": 1,
+        "h": 0.1693
+      },
+      "px": {
+        "x": 0,
+        "y": 74,
+        "w": 1344,
+        "h": 128
+      },
+      "aspect": 10.5,
+      "palette": [
+        {
+          "hex": "#f1f3f6",
+          "coverage": 0.9125
+        },
+        {
+          "hex": "#ddd8f4",
+          "coverage": 0.0694
+        },
+        {
+          "hex": "#d6f6ec",
+          "coverage": 0.0111
+        },
+        {
+          "hex": "#f8ded8",
+          "coverage": 0.0062
+        },
+        {
+          "hex": "#f8c8e8",
+          "coverage": 0.0009
+        }
+      ],
+      "detail": {
+        "energy": 5.4786
+      },
+      "medium": "raster",
+      "plate": "assets/plates/cloud-horizon.png",
+      "text": null
+    },
+    {
+      "id": "brand-mark",
+      "kind": "chrome",
+      "note": "cloud icon with iridescent outline beside Klyro wordmark",
+      "grid": null,
+      "box": {
+        "x": 0.0432,
+        "y": 0.0291,
+        "w": 0.125,
+        "h": 0.0635
+      },
+      "px": {
+        "x": 58,
+        "y": 22,
+        "w": 168,
+        "h": 48
+      },
+      "aspect": 3.5,
+      "palette": [
+        {
+          "hex": "#f8f8f8",
+          "coverage": 0.897
+        },
+        {
+          "hex": "#c2cdd2",
+          "coverage": 0.0463
+        },
+        {
+          "hex": "#162424",
+          "coverage": 0.0243
+        },
+        {
+          "hex": "#151828",
+          "coverage": 0.0208
+        },
+        {
+          "hex": "#9a9ba0",
+          "coverage": 0.0116
+        }
+      ],
+      "detail": {
+        "energy": 21.9048
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "nav-links",
+      "kind": "control",
+      "note": "Workflow and Formats top navigation links",
+      "grid": null,
+      "box": {
+        "x": 0.2604,
+        "y": 0.0503,
+        "w": 0.1339,
+        "h": 0.0397
+      },
+      "px": {
+        "x": 350,
+        "y": 38,
+        "w": 180,
+        "h": 30
+      },
+      "aspect": 6,
+      "palette": [
+        {
+          "hex": "#f0f7f8",
+          "coverage": 0.9017
+        },
+        {
+          "hex": "#c0c3cc",
+          "coverage": 0.035
+        },
+        {
+          "hex": "#99a5a5",
+          "coverage": 0.0317
+        },
+        {
+          "hex": "#7f838c",
+          "coverage": 0.03
+        },
+        {
+          "hex": "#585868",
+          "coverage": 0.0017
+        }
+      ],
+      "detail": {
+        "energy": 13.4528
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "presenter-login-btn",
+      "kind": "control",
+      "note": "pill button labeled Presenter Login",
+      "grid": null,
+      "box": {
+        "x": 0.8378,
+        "y": 0.0397,
+        "w": 0.119,
+        "h": 0.0608
+      },
+      "px": {
+        "x": 1126,
+        "y": 30,
+        "w": 160,
+        "h": 46
+      },
+      "aspect": 3.4783,
+      "palette": [
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.9048
+        },
+        {
+          "hex": "#dacde4",
+          "coverage": 0.0482
+        },
+        {
+          "hex": "#adb0b1",
+          "coverage": 0.02
+        },
+        {
+          "hex": "#71737b",
+          "coverage": 0.0141
+        },
+        {
+          "hex": "#cfefe2",
+          "coverage": 0.0129
+        }
+      ],
+      "detail": {
+        "energy": 18.445
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "hero-headline",
+      "kind": "text",
+      "note": "centered light display headline reading Turn every room into a live poll.",
+      "grid": null,
+      "box": {
+        "x": 0.1756,
+        "y": 0.2698,
+        "w": 0.6488,
+        "h": 0.1032
+      },
+      "px": {
+        "x": 236,
+        "y": 204,
+        "w": 872,
+        "h": 78
+      },
+      "aspect": 11.1795,
+      "palette": [
+        {
+          "hex": "#f3f5f8",
+          "coverage": 0.8774
+        },
+        {
+          "hex": "#1d2232",
+          "coverage": 0.0532
+        },
+        {
+          "hex": "#172626",
+          "coverage": 0.0357
+        },
+        {
+          "hex": "#c3c7cb",
+          "coverage": 0.0192
+        },
+        {
+          "hex": "#959b9e",
+          "coverage": 0.0146
+        }
+      ],
+      "detail": {
+        "energy": 63.3294
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 23,
+          "capHeightPx": 45,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5774,
+          "advTall": 0.2443,
+          "advX": 0.5996,
+          "gap": 0.1333,
+          "xRatio": 0.7209,
+          "stemW": 0.0944,
+          "contrast": 1.0842,
+          "serif": 1.0228,
+          "densTall": 0.405,
+          "densX": 0.371,
+          "weight": 0.405
+        },
+        "widthClass": "normal",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Sarabun",
+          "weight": 300,
+          "fontSizePx": 60,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 23,
+            "capHeightPx": 43,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.5814,
+            "advTall": 0.2558,
+            "advX": 0.6046,
+            "gap": 0.1395,
+            "xRatio": 0.7093,
+            "stemW": 0.0983,
+            "contrast": 1.1123,
+            "serif": 1,
+            "densTall": 0.4196,
+            "densX": 0.3633,
+            "weight": 0.4196
+          },
+          "stamp": "ff22962b1e72"
+        }
+      }
+    },
+    {
+      "id": "hero-subtitle",
+      "kind": "text",
+      "note": "centered slate subtitle explaining instant polls, word clouds, and paced quizzes",
+      "grid": null,
+      "box": {
+        "x": 0.2307,
+        "y": 0.3783,
+        "w": 0.5387,
+        "h": 0.045
+      },
+      "px": {
+        "x": 310,
+        "y": 286,
+        "w": 724,
+        "h": 34
+      },
+      "aspect": 21.2941,
+      "palette": [
+        {
+          "hex": "#f7f8f8",
+          "coverage": 0.8768
+        },
+        {
+          "hex": "#80878e",
+          "coverage": 0.0438
+        },
+        {
+          "hex": "#b9bcc1",
+          "coverage": 0.0397
+        },
+        {
+          "hex": "#575e66",
+          "coverage": 0.0397
+        }
+      ],
+      "detail": {
+        "energy": 33.7951
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 69,
+          "capHeightPx": 14.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5688,
+          "advTall": 0.4088,
+          "advX": 0.5688,
+          "gap": 0.1066,
+          "xRatio": 0.6994,
+          "stemW": 0.1553,
+          "contrast": 1.0372,
+          "serif": 0.4622,
+          "densTall": 0.5076,
+          "densX": 0.5518,
+          "weight": 0.5076
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "hero-join-pill",
+      "kind": "control",
+      "note": "pill join bar containing Room Code label, K7M9P2 code input, and dark Join button",
+      "grid": null,
+      "box": {
+        "x": 0.308,
+        "y": 0.4497,
+        "w": 0.2455,
+        "h": 0.0847
+      },
+      "px": {
+        "x": 414,
+        "y": 340,
+        "w": 330,
+        "h": 64
+      },
+      "aspect": 5.1563,
+      "palette": [
+        {
+          "hex": "#f4f5f6",
+          "coverage": 0.8601
+        },
+        {
+          "hex": "#1d262f",
+          "coverage": 0.1052
+        },
+        {
+          "hex": "#e6d3f2",
+          "coverage": 0.0118
+        },
+        {
+          "hex": "#d8f3e5",
+          "coverage": 0.0114
+        },
+        {
+          "hex": "#bfc4c9",
+          "coverage": 0.0114
+        }
+      ],
+      "detail": {
+        "energy": 29.3159
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "hero-studio-btn",
+      "kind": "control",
+      "note": "pill secondary CTA button reading Open Studio ->",
+      "grid": null,
+      "box": {
+        "x": 0.5565,
+        "y": 0.4497,
+        "w": 0.128,
+        "h": 0.0847
+      },
+      "px": {
+        "x": 748,
+        "y": 340,
+        "w": 172,
+        "h": 64
+      },
+      "aspect": 2.6875,
+      "palette": [
+        {
+          "hex": "#f7f7f8",
+          "coverage": 0.9572
+        },
+        {
+          "hex": "#b4b5ba",
+          "coverage": 0.0119
+        },
+        {
+          "hex": "#4d5156",
+          "coverage": 0.0119
+        },
+        {
+          "hex": "#1c1f24",
+          "coverage": 0.0103
+        },
+        {
+          "hex": "#d7cfec",
+          "coverage": 0.0087
+        }
+      ],
+      "detail": {
+        "energy": 16.181
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "stage-poll-badge",
+      "kind": "chrome",
+      "note": "pill indicator badge with glowing dot labeled LIVE POLL",
+      "grid": null,
+      "box": {
+        "x": 0.125,
+        "y": 0.6376,
+        "w": 0.0878,
+        "h": 0.045
+      },
+      "px": {
+        "x": 168,
+        "y": 482,
+        "w": 118,
+        "h": 34
+      },
+      "aspect": 3.4706,
+      "palette": [
+        {
+          "hex": "#f2f4f5",
+          "coverage": 0.9081
+        },
+        {
+          "hex": "#d7d6f5",
+          "coverage": 0.0355
+        },
+        {
+          "hex": "#676b73",
+          "coverage": 0.0251
+        },
+        {
+          "hex": "#a5a8af",
+          "coverage": 0.023
+        },
+        {
+          "hex": "#a08cf0",
+          "coverage": 0.0084
+        }
+      ],
+      "detail": {
+        "energy": 12.6505
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "stage-poll-title",
+      "kind": "text",
+      "note": "question heading reading How do you keep an audience engaged?",
+      "grid": null,
+      "box": {
+        "x": 0.125,
+        "y": 0.6852,
+        "w": 0.3467,
+        "h": 0.0556
+      },
+      "px": {
+        "x": 168,
+        "y": 518,
+        "w": 466,
+        "h": 42
+      },
+      "aspect": 11.0952,
+      "palette": [
+        {
+          "hex": "#f7f7f8",
+          "coverage": 0.8618
+        },
+        {
+          "hex": "#4c5156",
+          "coverage": 0.0415
+        },
+        {
+          "hex": "#8d9196",
+          "coverage": 0.0354
+        },
+        {
+          "hex": "#161626",
+          "coverage": 0.0307
+        },
+        {
+          "hex": "#121d1d",
+          "coverage": 0.0307
+        }
+      ],
+      "detail": {
+        "energy": 65.1106
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 30,
+          "capHeightPx": 18.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5933,
+          "advTall": 0.5933,
+          "advX": 0.5933,
+          "gap": 0.1348,
+          "xRatio": 0.7198,
+          "stemW": 0.138,
+          "contrast": 1.0839,
+          "serif": null,
+          "densTall": 0.4598,
+          "densX": 0.524,
+          "weight": 0.4598
+        },
+        "widthClass": "normal",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "stage-poll-bars",
+      "kind": "chrome",
+      "note": "three horizontal rounded live poll option bars for 64%, 24%, and 12%",
+      "grid": null,
+      "box": {
+        "x": 0.125,
+        "y": 0.7434,
+        "w": 0.4732,
+        "h": 0.2407
+      },
+      "px": {
+        "x": 168,
+        "y": 562,
+        "w": 636,
+        "h": 182
+      },
+      "aspect": 3.4945,
+      "palette": [
+        {
+          "hex": "#f3f5f5",
+          "coverage": 0.8164
+        },
+        {
+          "hex": "#d6d8f1",
+          "coverage": 0.1308
+        },
+        {
+          "hex": "#f5d7e7",
+          "coverage": 0.0452
+        },
+        {
+          "hex": "#babec4",
+          "coverage": 0.0043
+        },
+        {
+          "hex": "#22282e",
+          "coverage": 0.0033
+        }
+      ],
+      "detail": {
+        "energy": 13.7731
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "stage-leaderboard-panel",
+      "kind": "chrome",
+      "note": "LIVE LEADERBOARD card listing 1st Ada 1,000 pts, 2nd Grace 890 pts, and 3rd Alan 820 pts",
+      "grid": null,
+      "box": {
+        "x": 0.625,
+        "y": 0.619,
+        "w": 0.2485,
+        "h": 0.3651
+      },
+      "px": {
+        "x": 840,
+        "y": 468,
+        "w": 334,
+        "h": 276
+      },
+      "aspect": 1.2101,
+      "palette": [
+        {
+          "hex": "#f4f5f7",
+          "coverage": 0.9777
+        },
+        {
+          "hex": "#adb0b4",
+          "coverage": 0.0107
+        },
+        {
+          "hex": "#7f848b",
+          "coverage": 0.0081
+        },
+        {
+          "hex": "#21212f",
+          "coverage": 0.0035
+        }
+      ],
+      "detail": {
+        "energy": 11.107
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "a632fba8c7c3e7335116d790248f4a48e574695cc7b900d43d5bfdb25b8b90cf",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "60317658af1ea5636bbba020e5f9e416be0a9ef1d45f8429bd5a862b4cdd0d8a"
+  }
+}

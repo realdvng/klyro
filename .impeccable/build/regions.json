@@ -1,0 +1,78 @@
+{
+  "draft": false,
+  "regions": [
+    {
+      "id": "cloud-horizon",
+      "kind": "plate",
+      "bleed": true,
+      "pixelBox": { "x": 0, "y": 74, "w": 1344, "h": 128 },
+      "note": "luminous sunlit cloud-edge sky band with natural mint, rose, and violet diffraction fringe"
+    },
+    {
+      "id": "brand-mark",
+      "kind": "chrome",
+      "pixelBox": { "x": 58, "y": 22, "w": 168, "h": 48 },
+      "note": "cloud icon with iridescent outline beside Klyro wordmark"
+    },
+    {
+      "id": "nav-links",
+      "kind": "control",
+      "pixelBox": { "x": 350, "y": 38, "w": 180, "h": 30 },
+      "note": "Workflow and Formats top navigation links"
+    },
+    {
+      "id": "presenter-login-btn",
+      "kind": "control",
+      "pixelBox": { "x": 1126, "y": 30, "w": 160, "h": 46 },
+      "note": "pill button labeled Presenter Login"
+    },
+    {
+      "id": "hero-headline",
+      "kind": "text",
+      "pixelBox": { "x": 236, "y": 204, "w": 872, "h": 78 },
+      "note": "centered light display headline reading Turn every room into a live poll."
+    },
+    {
+      "id": "hero-subtitle",
+      "kind": "text",
+      "pixelBox": { "x": 310, "y": 286, "w": 724, "h": 34 },
+      "note": "centered slate subtitle explaining instant polls, word clouds, and paced quizzes"
+    },
+    {
+      "id": "hero-join-pill",
+      "kind": "control",
+      "pixelBox": { "x": 414, "y": 340, "w": 330, "h": 64 },
+      "note": "pill join bar containing Room Code label, K7M9P2 code input, and dark Join button"
+    },
+    {
+      "id": "hero-studio-btn",
+      "kind": "control",
+      "pixelBox": { "x": 748, "y": 340, "w": 172, "h": 64 },
+      "note": "pill secondary CTA button reading Open Studio ->"
+    },
+    {
+      "id": "stage-poll-badge",
+      "kind": "chrome",
+      "pixelBox": { "x": 168, "y": 482, "w": 118, "h": 34 },
+      "note": "pill indicator badge with glowing dot labeled LIVE POLL"
+    },
+    {
+      "id": "stage-poll-title",
+      "kind": "text",
+      "pixelBox": { "x": 168, "y": 518, "w": 466, "h": 42 },
+      "note": "question heading reading How do you keep an audience engaged?"
+    },
+    {
+      "id": "stage-poll-bars",
+      "kind": "chrome",
+      "pixelBox": { "x": 168, "y": 562, "w": 636, "h": 182 },
+      "note": "three horizontal rounded live poll option bars for 64%, 24%, and 12%"
+    },
+    {
+      "id": "stage-leaderboard-panel",
+      "kind": "chrome",
+      "pixelBox": { "x": 840, "y": 468, "w": 334, "h": 276 },
+      "note": "LIVE LEADERBOARD card listing 1st Ada 1,000 pts, 2nd Grace 890 pts, and 3rd Alan 820 pts"
+    }
+  ]
+}

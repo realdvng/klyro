@@ -366,9 +366,9 @@ const backToDecksBtn = document.getElementById('back-to-decks-btn')!;
 const toastBanner = document.getElementById('toast-banner')!;
 
 const LETTERS = 'ABCDEFGHIJ';
-const THUMB_COLORS = ['#6366f1', '#ff6b6b', '#38bdf8', '#10b981'];
+const THUMB_COLORS = ['#99e2d2', '#f3b5d2', '#b9aeff', '#93c5fd'];
 const FONT_MAP: Record<string, string> = {
-  sans: '"Space Grotesk", "DM Sans", "Inter", system-ui, sans-serif',
+  sans: "'Sarabun', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
   serif: 'Georgia, "Times New Roman", serif',
   mono: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
 };
@@ -379,11 +379,11 @@ const SIZE_MAP: Record<string, string> = {
   xl: '2.85rem',
 };
 const PALETTE_MAP: Record<string, string[]> = {
-  multi: ['#6366f1', '#ff6b6b', '#38bdf8', '#10b981', '#ffe500'],
-  yellow: ['#ffe500', '#facc15', '#fde047', '#eab308'],
-  ocean: ['#38bdf8', '#6366f1', '#2dd4bf', '#818cf8'],
-  sunset: ['#f43f5e', '#fb923c', '#facc15', '#a855f7'],
-  mono: ['#f8fafc', '#94a3b8', '#cbd5e1', '#64748b'],
+  multi: ['#818cf8', '#5eead4', '#f472b6', '#a78bfa', '#38bdf8'],
+  yellow: ['#fde68a', '#facc15', '#fbbf24', '#f59e0b'],
+  ocean: ['#67e8f9', '#6366f1', '#2dd4bf', '#818cf8'],
+  sunset: ['#fda4af', '#fb7185', '#c084fc', '#f472b6'],
+  mono: ['#e2e8f0', '#94a3b8', '#64748b', '#cbd5e1'],
 };
 const LAYOUT_ORDER: SlideSettings['layout'][] = ['vertical', 'horizontal', 'donut', 'pie'];
 const PALETTE_ORDER: SlideSettings['bar_palette'][] = ['multi', 'yellow', 'ocean', 'sunset', 'mono'];

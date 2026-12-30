@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T20:10:00.000Z",
+  "title": "Design System: Klyro",
+  "seededFrom": "clouds-storms-auroras-iridescent-cloud-edge",
+  "extensions": {
+    "colorMeta": {
+      "cloud-white": {
+        "role": "neutral",
+        "displayName": "Cloud White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#e2e8f0",
+          "#ffffff"
+        ]
+      },
+      "obsidian-ink": {
+        "role": "primary",
+        "displayName": "Obsidian Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#020617",
+          "#0f172a",
+          "#1e2232",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#f1f5f9"
+        ]
+      },
+      "diffraction-mint": {
+        "role": "secondary",
+        "displayName": "Diffraction Mint",
+        "canonical": "#cdeee6",
+        "tonalRamp": [
+          "#064e3b",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#6ee7b7",
+          "#a7f3d0",
+          "#cdeee6",
+          "#ecfdf5"
+        ]
+      },
+      "diffraction-violet": {
+        "role": "tertiary",
+        "displayName": "Diffraction Violet",
+        "canonical": "#d9d1ff",
+        "tonalRamp": [
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#6366f1",
+          "#818cf8",
+          "#b9aeff",
+          "#d9d1ff",
+          "#eef2ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline with balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Workflow and format section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Stage poll and presentation question titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI labels, descriptions, and poll option copy."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Room join codes, timers, and numeric scores."
+      }
+    },
+    "shadows": [
+      {
+        "name": "xs",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.04)",
+        "purpose": "Subtle hairline controls and deck cards."
+      },
+      {
+        "name": "sm",
+        "value": "0 8px 24px -10px rgba(30, 34, 50, 0.08), 0 1px 3px rgba(30, 34, 50, 0.03)",
+        "purpose": "Join bar pill and workspace panels."
+      },
+      {
+        "name": "md",
+        "value": "0 18px 42px -14px rgba(30, 34, 50, 0.11), 0 4px 14px -4px rgba(30, 34, 50, 0.05)",
+        "purpose": "Hero stage card and studio canvas."
+      },
+      {
+        "name": "lg",
+        "value": "0 28px 60px -18px rgba(30, 34, 50, 0.16), 0 8px 22px -6px rgba(30, 34, 50, 0.06)",
+        "purpose": "Floating presentation dock and overlays."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Smooth deceleration on bar fills, hovers, and page cards."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "studio-stack",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Deep obsidian pill button for primary room entry and form submission.",
+      "html": "<button class=\"ds-btn-primary\">Join</button>",
+      "css": ".ds-btn-primary { background: #0f172a; color: #ffffff; border: 1px solid #0f172a; border-radius: 999px; padding: 10px 22px; font-weight: 500; cursor: pointer; transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s; } .ds-btn-primary:hover { background: #1e293b; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Spectral Edge Pill Button",
+      "kind": "button",
+      "refersTo": "button-spectral",
+      "description": "Cloud-white pill framed in a pastel mint-rose-violet hairline gradient.",
+      "html": "<a href=\"#\" class=\"ds-btn-spectral\">Presenter Login</a>",
+      "css": ".ds-btn-spectral { display: inline-flex; align-items: center; padding: 10px 24px; border-radius: 999px; color: #0f172a; text-decoration: none; font-weight: 500; border: 1px solid transparent; background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(115deg, #9adfd0 0%, #f2b7d1 50%, #bab0ff 100%) border-box; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); } .ds-btn-spectral:hover { transform: translateY(-1px); box-shadow: 0 8px 24px -10px rgba(30, 34, 50, 0.08); }"
+    },
+    {
+      "name": "Live Poll Track",
+      "kind": "custom",
+      "refersTo": "stage-card",
+      "description": "Pill poll option track displaying spectral percentage fill and tabular count.",
+      "html": "<div class=\"ds-poll-bar\"><span class=\"ds-poll-fill\"></span><span class=\"ds-poll-label\">Live audience polls</span><span class=\"ds-poll-pct\">64%</span></div>",
+      "css": ".ds-poll-bar { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 11px 18px; border-radius: 999px; border: 1px solid #d5dbe4; background: #f8fafc; overflow: hidden; color: #0f172a; } .ds-poll-fill { position: absolute; inset: 0 auto 0 0; width: 64%; background: linear-gradient(90deg, #cdeee6 0%, #dcd5fb 100%); border-radius: 999px; } .ds-poll-label, .ds-poll-pct { position: relative; z-index: 1; font-weight: 500; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-live",
+      "description": "Compact pill indicator for live poll state and participant room status.",
+      "html": "<span class=\"ds-badge\"><span class=\"ds-dot\"></span>LIVE POLL</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Iridescent Cloud Edge",
+    "overview": "Klyro trades heavy dark chrome and hard borders for a sunlit cirrus atmosphere: expansive cloud-white canvas space bounded by crisp 1px hairlines, pill-shaped interactive controls, and subtle mint-to-rose-to-violet spectral fringes that echo atmospheric light diffraction. Audience-facing surfaces stay airy and friction-free so votes, room codes, and live standings read effortlessly at a glance from a phone or the back of an auditorium.\n\nWhen presenting on the live stage (100vw x 100vh), the workspace shifts cleanly into high-contrast Midnight Slate (#0f172a) or selectable slide themes (Paper Mist, Sky, Coral, Mint, Sunlit Amber) while keeping pill bars, diffused elevation, and clean Sarabun typography consistent across every screen.",
+    "keyCharacteristics": [
+      "Sunlit #ffffff and #f8fafc mist surfaces paired with #1e2232 and #334155 slate ink (>= 4.5:1 AA contrast everywhere).",
+      "Signature atmospheric horizon plate (cloud-horizon.png) anchored below the top navigation bar on the landing viewport.",
+      "Pastel spectral diffraction borders (#9adfd0 -> #f2b7d1 -> #bab0ff) reserved strictly for key focus surfaces and spectral pill CTAs.",
+      "Zero thick offset shadows, zero eyebrow kickers above headings, and self-hosted Sarabun + JetBrains Mono typography complying with strict CSP."
+    ],
+    "rules": [
+      {
+        "name": "The Hairline Horizon Rule",
+        "body": "Separate inner regions using 1px solid #e2e8f0 dividers and whitespace instead of nesting bordered cards inside bordered cards.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do self-host all fonts (./fonts/*.woff2) and static raster plates (cloud-horizon.png) via Vite so Helmet strict CSP never blocks assets.",
+      "Do keep all functional metadata and chip labels at >= 0.72rem (>= 11.5px) and placeholders at #475569 or darker (>= 4.5:1 contrast).",
+      "Do use 1px solid #e2e8f0 dividers and whitespace to organize panels cleanly without nested bordered cards."
+    ],
+    "donts": [
+      "Don't place uppercase tracked kicker labels (01 / ...) above headings; let headings and copy carry the hierarchy directly.",
+      "Don't add infinite pulsing dot keyframe animations or hard Neo-Brutalist offset drop shadows (4px 4px 0).",
+      "Don't hide initial above-the-fold or full-page sections at opacity: 0 waiting for scroll observers."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "1a8f044b27a8d6b36ae2a010e02eae4bee4eda2743c99f3499280498df1e4e1d"
+  }
+}

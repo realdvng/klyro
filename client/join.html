@@ -4,120 +4,136 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Klyro — Join Live Poll</title>
+  <link rel="stylesheet" href="/src/styles.css" />
 </head>
-<body>
-  <main class="container container-narrow">
-    <header class="header animate-in">
-      <div class="brand-wrap">
-        <a href="/" class="brand" style="text-decoration: none;">
-          <span class="brand-sticker">Klyro</span>
-        </a>
-        <span id="conn-badge" class="badge badge-waiting hidden">Connecting</span>
-      </div>
-      <a href="/presenter" class="nav-pill">Presenter Login</a>
-    </header>
+<body class="join-page">
+  <header class="header subpage-header">
+    <div class="brand-wrap">
+      <a href="/" class="brand-wrap">
+        <svg class="brand-cloud-svg" viewBox="0 0 44 28" fill="none" aria-hidden="true" style="width: 38px; height: 24px;">
+          <defs>
+            <linearGradient id="klyroCloudJoin" x1="2" y1="6" x2="42" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8de3d2" />
+              <stop offset="52%" stop-color="#f3b5d2" />
+              <stop offset="100%" stop-color="#b8b0ff" />
+            </linearGradient>
+          </defs>
+          <path d="M12.5 24.5h20.2c4.4 0 7.8-3.2 7.8-7.2 0-3.7-2.8-6.7-6.5-7.1C32.5 5.4 28 2 22.6 2c-5.9 0-10.8 4.2-11.8 9.8C6.6 12.3 3.5 15.6 3.5 19.6c0 2.7 2.2 4.9 4.9 4.9h4.1Z" stroke="url(#klyroCloudJoin)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand" style="font-size: 1.45rem;">Klyro</span>
+      </a>
+      <span id="conn-badge" class="badge badge-waiting hidden">Connecting</span>
+    </div>
+    <a href="/presenter" class="spectral-pill-btn">Presenter Login</a>
+  </header>
 
-    <section id="join-card" class="card stack animate-in delay-1">
-      <div class="stack" style="gap: 6px;">
-        <span class="badge badge-active" style="align-self: flex-start;">No Account Needed</span>
-        <h1>Join a Live Session</h1>
-        <p class="muted">Enter the 6-character code and your display name for the leaderboard.</p>
-      </div>
+  <main class="subpage-shell">
+    <div class="subpage-cloud-wash" aria-hidden="true">
+      <img src="/src/assets/cloud-horizon.png" alt="" class="subpage-cloud-img" />
+    </div>
 
-      <hr class="ticket-divider" />
-
-      <form id="join-form" class="stack">
-        <div>
-          <label for="join-code-input">Session Code</label>
-          <input
-            id="join-code-input"
-            class="code-input"
-            type="text"
-            maxlength="8"
-            placeholder="K7M9P2"
-            autocomplete="off"
-            autocapitalize="characters"
-            spellcheck="false"
-            required
-          />
+    <div class="container container-narrow" style="position: relative; z-index: 2;">
+      <section id="join-card" class="spectral-card auth-card stack">
+        <div class="stack" style="gap: 6px; text-align: center;">
+          <h1 class="display-card-title">Join a live room.</h1>
+          <p class="muted">Enter the 6-character code and your display name—no account needed.</p>
         </div>
-        <div>
-          <label for="join-name-input">Your Name (for Quiz Leaderboard)</label>
-          <input
-            id="join-name-input"
-            type="text"
-            maxlength="40"
-            placeholder="e.g. Ada Lovelace"
-            autocomplete="name"
-          />
-        </div>
-        <p id="join-error" class="error-text hidden" role="alert"></p>
-        <button id="join-submit-btn" type="submit" class="btn">Enter Room &rarr;</button>
-      </form>
-    </section>
 
-    <section id="session-card" class="card stack hidden">
-      <div class="row" style="justify-content: space-between;">
-        <span id="session-status-badge" class="badge badge-waiting">Waiting</span>
-        <div class="row" style="gap: 8px;">
-          <button id="participant-name-pill" type="button" class="badge badge-waiting" style="cursor: pointer;" title="Click to set or edit your display name">
-            Set Name
+        <form id="join-form" class="stack" style="gap: 16px; margin-top: 6px;">
+          <div>
+            <label for="join-code-input">Room Code</label>
+            <input
+              id="join-code-input"
+              class="code-input"
+              type="text"
+              maxlength="8"
+              placeholder="K7M9P2"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <div>
+            <label for="join-name-input">Display Name (Quiz Leaderboard)</label>
+            <input
+              id="join-name-input"
+              type="text"
+              maxlength="40"
+              placeholder="e.g. Ada Lovelace"
+              autocomplete="name"
+            />
+          </div>
+          <p id="join-error" class="error-text hidden" role="alert"></p>
+          <button id="join-submit-btn" type="submit" class="btn btn-lg" style="width: 100%; margin-top: 4px;">
+            Enter Room &rarr;
           </button>
-          <span id="participant-score-pill" class="badge badge-active hidden">0 pts</span>
-          <span id="session-code-pill" class="badge hidden"></span>
-          <button id="leave-btn" type="button" class="btn btn-secondary btn-sm">Leave</button>
-        </div>
-      </div>
-
-      <div id="waiting-view" class="card card-yellow stack hidden" style="margin-bottom: 0; gap: 14px;">
-        <div class="stack" style="gap: 4px;">
-          <h2>You're in the room!</h2>
-          <p>Keep this tab open. Questions will appear automatically as soon as the presenter starts.</p>
-        </div>
-
-        <form id="waiting-name-form" class="row" style="gap: 8px;">
-          <input
-            id="waiting-name-input"
-            type="text"
-            maxlength="40"
-            placeholder="Enter your name for the leaderboard..."
-            aria-label="Enter your name for the leaderboard"
-            style="flex: 1; min-width: 170px;"
-          />
-          <button id="waiting-name-btn" type="submit" class="btn btn-sm">Save Name</button>
         </form>
-        <p id="waiting-name-status" class="mono muted hidden" style="font-size: 0.82rem; font-weight: 800;"></p>
-      </div>
+      </section>
 
-      <div id="question-view" class="stack hidden">
-        <h2 id="question-prompt"></h2>
-        <div id="vote-status-msg" class="status-banner" aria-live="polite"></div>
-        <div id="options-list" class="stack"></div>
-      </div>
-
-      <div id="ended-view" class="card card-sky stack hidden" style="margin-bottom: 0;">
-        <h2>Session Ended</h2>
-        <p>Thanks for playing! Check your final rank and score below.</p>
-      </div>
-
-      <div id="participant-leaderboard" class="stack hidden" style="gap: 10px;">
-        <hr class="ticket-divider" />
-        <div class="row" style="justify-content: space-between;">
-          <strong>Leaderboard</strong>
-          <span id="participant-rank-badge" class="badge badge-waiting"></span>
+      <section id="session-card" class="spectral-card session-room-card stack hidden">
+        <div class="session-topbar">
+          <div class="row" style="gap: 8px;">
+            <span id="session-status-badge" class="badge badge-waiting">Waiting</span>
+            <span id="session-code-pill" class="session-code-tag hidden"></span>
+          </div>
+          <div class="row" style="gap: 8px;">
+            <button id="participant-name-pill" type="button" class="badge badge-waiting" style="cursor: pointer;" title="Click to set or edit your display name">
+              Set Name
+            </button>
+            <span id="participant-score-pill" class="badge badge-active hidden">0 pts</span>
+            <button id="leave-btn" type="button" class="ghost-link-btn">Leave</button>
+          </div>
         </div>
-        <div id="participant-leaderboard-list" class="lb-list"></div>
-      </div>
 
-      <div id="participant-results" class="stack hidden" style="gap: 10px;">
-        <hr class="ticket-divider" />
-        <div class="row" style="justify-content: space-between;">
-          <strong>Live Results</strong>
-          <span id="participant-total-votes" class="badge badge-waiting">0 votes</span>
+        <div id="waiting-view" class="waiting-lobby-panel stack hidden">
+          <div class="stack" style="gap: 6px;">
+            <h2 class="room-stage-heading">You're in the room.</h2>
+            <p class="muted">Keep this tab open—slides and polls sync automatically as soon as the host begins.</p>
+          </div>
+
+          <form id="waiting-name-form" class="inline-pill-form">
+            <input
+              id="waiting-name-input"
+              type="text"
+              maxlength="40"
+              placeholder="Your display name..."
+              aria-label="Enter your name for the leaderboard"
+              class="inline-pill-input"
+            />
+            <button id="waiting-name-btn" type="submit" class="btn btn-sm">Save Name</button>
+          </form>
+          <p id="waiting-name-status" class="muted hidden" style="font-size: 0.86rem; font-weight: 500;"></p>
         </div>
-        <div id="participant-chart" class="chart-list"></div>
-      </div>
-    </section>
+
+        <div id="question-view" class="stack hidden" style="gap: 14px;">
+          <h2 id="question-prompt" class="room-stage-heading"></h2>
+          <div id="vote-status-msg" class="status-banner" aria-live="polite"></div>
+          <div id="options-list" class="stack" style="gap: 10px;"></div>
+        </div>
+
+        <div id="ended-view" class="waiting-lobby-panel stack hidden">
+          <h2 class="room-stage-heading">Session Ended</h2>
+          <p class="muted">Thanks for participating! Your final standings and poll totals are below.</p>
+        </div>
+
+        <div id="participant-leaderboard" class="room-subpanel stack hidden">
+          <div class="row" style="justify-content: space-between;">
+            <strong class="subpanel-heading">Leaderboard</strong>
+            <span id="participant-rank-badge" class="badge badge-waiting"></span>
+          </div>
+          <div id="participant-leaderboard-list" class="lb-list"></div>
+        </div>
+
+        <div id="participant-results" class="room-subpanel stack hidden">
+          <div class="row" style="justify-content: space-between;">
+            <strong class="subpanel-heading">Live Results</strong>
+            <span id="participant-total-votes" class="badge badge-waiting">0 votes</span>
+          </div>
+          <div id="participant-chart" class="chart-list"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script type="module" src="/src/participant.ts"></script>

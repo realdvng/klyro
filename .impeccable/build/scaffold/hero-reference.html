@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Scaffold reference: comp-2.png</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300&display=swap">
+  <link rel="stylesheet" href="layout.css">
+  <style>html,body{margin:0}body{background:#f5f6f7}.region{box-sizing:border-box}.region.text p{white-space:pre-wrap}</style>
+</head>
+<body>
+<!-- Reference only. Every region sits at its measured box inside a comp-aspect frame. Take the boxes (layout.css), keep your own semantic structure. -->
+<main class="comp-frame" style="max-width:1344px">
+  <figure class="r-cloud-horizon region plate" data-region="cloud-horizon"><img src="../../../assets/plates/cloud-horizon.png" alt="" style="width:100%;height:100%;object-fit:contain;object-position:top left"></figure>
+  <div class="r-brand-mark region chrome" data-region="brand-mark"><!-- cloud icon with iridescent outline beside Klyro wordmark --></div>
+  <div class="r-nav-links region control" data-region="nav-links"><!-- Workflow and Formats top navigation links: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop nav-links); a control need not have button chrome --></div>
+  <div class="r-presenter-login-btn region control" data-region="presenter-login-btn"><!-- pill button labeled Presenter Login: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop presenter-login-btn); a control need not have button chrome --></div>
+  <div class="r-hero-headline region text" data-region="hero-headline"><!-- centered light display headline reading Turn every room into a live poll. --><p style="font-size:var(--r-hero-headline-font);font-family:var(--r-hero-headline-family),sans-serif;font-weight:var(--r-hero-headline-weight);line-height:1.05;margin:0">hero-headline</p></div>
+  <div class="r-hero-subtitle region text" data-region="hero-subtitle"><!-- centered slate subtitle explaining instant polls, word clouds, and paced quizzes --><p style="font-size:var(--r-hero-subtitle-font);line-height:1.05;margin:0">hero-subtitle</p></div>
+  <div class="r-hero-join-pill region control" data-region="hero-join-pill"><!-- pill join bar containing Room Code label, K7M9P2 code input, and dark Join button: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop hero-join-pill); a control need not have button chrome --></div>
+  <div class="r-hero-studio-btn region control" data-region="hero-studio-btn"><!-- pill secondary CTA button reading Open Studio ->: match the control's lettering and visible shape to the crop (comp-spec.mjs --crop hero-studio-btn); a control need not have button chrome --></div>
+  <div class="r-stage-poll-badge region chrome" data-region="stage-poll-badge"><!-- pill indicator badge with glowing dot labeled LIVE POLL --></div>
+  <div class="r-stage-poll-title region text" data-region="stage-poll-title"><!-- question heading reading How do you keep an audience engaged? --><p style="font-size:var(--r-stage-poll-title-font);line-height:1.05;margin:0">stage-poll-title</p></div>
+  <div class="r-stage-poll-bars region chrome" data-region="stage-poll-bars"><!-- three horizontal rounded live poll option bars for 64%, 24%, and 12% --></div>
+  <div class="r-stage-leaderboard-panel region chrome" data-region="stage-leaderboard-panel"><!-- LIVE LEADERBOARD card listing 1st Ada 1,000 pts, 2nd Grace 890 pts, and 3rd Alan 820 pts --></div>
+</main>
+</body>
+</html>
